@@ -1,0 +1,31 @@
+name: Sugerir uma funcionalidade
+description: Uma melhoria para a interface do SigaaUI.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        O SigaaUI melhora a **interface** do SIGAA no navegador. Não fazemos automação de matrícula,
+        coleta de dados nem nada que contorne regras da instituição.
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qual problema você quer resolver?
+      description: Descreva a dificuldade atual, não só a solução.
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Proposta
+    validations:
+      required: true
+  - type: input
+    id: paginas
+    attributes:
+      label: Páginas do SIGAA envolvidas
+  - type: dropdown
+    id: contribuir
+    attributes:
+      label: Você gostaria de implementar?
+      options: [Sim, Talvez com ajuda, Não]

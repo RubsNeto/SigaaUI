@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Vulnerabilidade de segurança (não abra issue pública)
+    url: https://github.com/RubsNeto/SigaaUI/security/advisories/new
+    about: Relate falhas de segurança de forma privada. Veja SECURITY.md.
+  - name: Dúvidas de uso
+    url: https://github.com/RubsNeto/SigaaUI/blob/main/SUPPORT.md
+    about: Onde pedir ajuda e o que o SigaaUI não consegue resolver (por exemplo, senha, matrícula recusada).

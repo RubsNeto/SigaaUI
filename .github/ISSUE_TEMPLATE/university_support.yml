@@ -1,0 +1,42 @@
+name: Pedir suporte a uma universidade
+description: Sua instituição usa o SIGAA e ainda não é suportada.
+labels: [university-support]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Leia antes o guia [docs/ADDING-A-UNIVERSITY.md](https://github.com/RubsNeto/SigaaUI/blob/main/docs/ADDING-A-UNIVERSITY.md).
+        Você mesmo pode criar o adaptador; o mantenedor normalmente não tem conta na sua instituição.
+        **Não envie HTML de páginas logadas sem anonimizar** (nome, matrícula, CPF, notas, fotos, colegas).
+  - type: input
+    id: instituicao
+    attributes:
+      label: Instituição (nome e sigla)
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Endereço público do SIGAA
+      description: Apenas o domínio da página de login, por exemplo, https://sigaa.exemplo.edu.br/sigaa/
+    validations:
+      required: true
+  - type: dropdown
+    id: login
+    attributes:
+      label: Como é o login?
+      options: [Formulário próprio do SIGAA (/sigaa/logar.do), SSO / CAS / gov.br, Não sei]
+    validations:
+      required: true
+  - type: dropdown
+    id: ajuda
+    attributes:
+      label: Você pode testar com sua conta e enviar o adaptador?
+      options: [Sim, envio o PR, Posso testar um PR de outra pessoa, Só estou pedindo]
+    validations:
+      required: true
+  - type: textarea
+    id: observacoes
+    attributes:
+      label: Diferenças que você já notou
+      description: Por exemplo, telas com layout diferente, menus com outros nomes.
