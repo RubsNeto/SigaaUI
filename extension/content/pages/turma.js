@@ -12,6 +12,7 @@
         // Build custom Sidebar for Turma Virtual
         var sidebar = document.createElement('aside');
         sidebar.className = 'sr-sidebar';
+        sidebar.setAttribute('aria-label', 'Menu da turma virtual');
 
         // Harvest Menus from #barraEsquerda
         var menuHtml = '';
@@ -47,23 +48,19 @@
                     linkEl.id = originalId;
 
                     var activeClass = isSelected ? ' active' : '';
-                    itemsHtml += '<a class="sr-menu-item turma-menu-item' + activeClass + '" href="#" data-ref="' + S.escapeAttr(originalId) + '"><span>' + S.escapeHtml(name) + '</span></a>';
+                    itemsHtml += '<a class="sr-menu-item turma-menu-item' + activeClass + '"' + (isSelected ? ' aria-current="page"' : '') + ' href="#" data-ref="' + S.escapeAttr(originalId) + '"><span>' + S.escapeHtml(name) + '</span></a>';
                 }
             });
 
             var openClass = hasActive ? ' open' : '';
 
             menuHtml += '<div class="turma-accordion-section' + openClass + '">';
-            menuHtml += '<button class="sr-menu-item turma-accordion-header">' + icon + ' <span>' + S.escapeHtml(title) + '</span>' + chevronRightHtml + '</button>';
+            menuHtml += '<button type="button" class="sr-menu-item turma-accordion-header" aria-expanded="' + (hasActive ? 'true' : 'false') + '">' + icon + ' <span>' + S.escapeHtml(title) + '</span>' + chevronRightHtml + '</button>';
             menuHtml += '<nav class="sr-menu turma-accordion-content">' + itemsHtml + '</nav>';
             menuHtml += '</div>';
         });
 
-        var inst = S.detectInstitution();
-        var instLogoSrc = (inst && inst.logoUrl) ? inst.logoUrl : null;
-        var sidebarLogoHtml = instLogoSrc
-            ? '<img src="' + instLogoSrc + '" alt="' + (inst.name || '') + '">'
-            : I.graduation;
+        var sidebarLogoHtml = S.logoHtml(S.detectInstitution());
 
         var headerHtml =
             '<div class="sr-sidebar-header">' +
@@ -102,22 +99,19 @@
                 var section = this.closest('.turma-accordion-section');
                 var isOpen = section.classList.contains('open');
 
-                if (isOpen) {
-                    section.classList.remove('open');
-                } else {
-                    // Close all other instances
-                    sidebar.querySelectorAll('.turma-accordion-section').forEach(function (s) {
-                        s.classList.remove('open');
-                    });
-
+                sidebar.querySelectorAll('.turma-accordion-section').forEach(function (s) {
+                    s.classList.remove('open');
+                    s.querySelector('.turma-accordion-header').setAttribute('aria-expanded', 'false');
+                });
+                if (!isOpen) {
                     section.classList.add('open');
+                    this.setAttribute('aria-expanded', 'true');
                 }
             });
         });
 
         // Apply saved theme before injecting CSS
-        var savedThemeTurma = localStorage.getItem('sr-theme') || 'light';
-        if (savedThemeTurma === 'dark') document.body.setAttribute('data-sr-theme', 'dark');
+        S.applySavedTheme(document.body);
 
         // Inject INNER_CSS globally (since we need .sr-sidebar styles)
         var innerStyle = document.createElement('style');

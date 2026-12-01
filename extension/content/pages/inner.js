@@ -26,12 +26,10 @@
 
         // ---- Inject sidebar ----
         var _inst = S.detectInstitution();
-        var instId = _inst ? _inst.id : 'ufj';
-        var _innerLogoHtml = (_inst && _inst.logoUrl)
-            ? '<img src="' + _inst.logoUrl + '" alt="' + (_inst.name || '') + '">'
-            : I.graduation;
+        var _innerLogoHtml = S.logoHtml(_inst);
         var sidebar = document.createElement('aside');
         sidebar.className = 'sr-sidebar';
+        sidebar.setAttribute('aria-label', 'Menu do SigaaUI');
         sidebar.innerHTML =
             '<div class="sr-sidebar-header">' +
             '<div class="sr-logo">' + _innerLogoHtml + '</div>' +
@@ -83,59 +81,21 @@
             '<div class="sr-sidebar-label">Atalhos</div>' +
             '<nav class="sr-menu">' +
             '<a class="sr-menu-item" href="/sigaa/abrirCaixaPostal.jsf?sistema=2">' + I.mail + ' Caixa Postal</a>' +
-            (instId !== 'ufg' ? '<a class="sr-menu-item" href="https://atendimento.ufj.edu.br/" target="_blank">' + I.headphones + ' Abrir Chamado</a>' : '') +
+            (_inst && _inst.helpdeskUrl ? '<a class="sr-menu-item" href="' + S.escapeAttr(_inst.helpdeskUrl) + '" target="_blank" rel="noopener noreferrer">' + I.headphones + ' Abrir Chamado</a>' : '') +
             '</nav>' +
             '</div>' +
             '<div class="sr-sidebar-footer">' +
             '<div class="sr-footer-actions">' +
-            '<button id="sr-toggle-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg> UI Original</button>' +
-            '<button id="sr-theme-btn-inner" title="Alternar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>' +
+            '<button type="button" id="sr-toggle-inner"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg> UI Original</button>' +
+            '<button type="button" id="sr-theme-btn-inner" title="Alternar tema"></button>' +
             '</div>' +
             '<a href="#" id="sr-logout-btn-inner" class="sr-logout">' + I.logout + ' Sair</a>' +
             '</div>';
 
         document.body.insertBefore(sidebar, document.body.firstChild);
 
-        // Logout Custom Handler
-        var logoutBtn = document.getElementById('sr-logout-btn-inner');
-        if (logoutBtn) {
-            logoutBtn.addEventListener('click', function (e) {
-                e.preventDefault();
-                var inst = S.detectInstitution();
-                fetch('/sigaa/logar.do?dispatch=logOff').finally(function () {
-                    if (inst.id === 'ufg') {
-                        window.location.href = 'https://sso.ufg.br/cas/login';
-                    } else {
-                        window.location.href = '/sigaa/verTelaLogin.do';
-                    }
-                });
-            });
-        }
-
-        // ---- Theme toggle ----
-        var moonSvgInner = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-        var sunSvgInner = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
-        var themeBtnInner = document.getElementById('sr-theme-btn-inner');
-        var savedThemeInner = localStorage.getItem('sr-theme') || 'light';
-        if (savedThemeInner === 'dark') document.body.setAttribute('data-sr-theme', 'dark');
-        function updateThemeIconInner() {
-            var isDark = document.body.getAttribute('data-sr-theme') === 'dark';
-            if (themeBtnInner) themeBtnInner.innerHTML = isDark ? sunSvgInner : moonSvgInner;
-        }
-        updateThemeIconInner();
-        if (themeBtnInner) {
-            themeBtnInner.addEventListener('click', function () {
-                var isDark = document.body.getAttribute('data-sr-theme') === 'dark';
-                if (isDark) {
-                    document.body.removeAttribute('data-sr-theme');
-                    localStorage.setItem('sr-theme', 'light');
-                } else {
-                    document.body.setAttribute('data-sr-theme', 'dark');
-                    localStorage.setItem('sr-theme', 'dark');
-                }
-                updateThemeIconInner();
-            });
-        }
+        S.wireLogout(document.getElementById('sr-logout-btn-inner'));
+        S.wireThemeToggle(document.getElementById('sr-theme-btn-inner'), document.body);
 
         // ---- UI Original toggle (desliga a extensão nesta origem) ----
         var toggleInner = document.getElementById('sr-toggle-inner');
@@ -145,17 +105,8 @@
             });
         }
 
-        // ---- Accordion menu ----
-        sidebar.querySelectorAll('.sr-menu-item[data-menu]').forEach(function (menuItem) {
-            menuItem.addEventListener('click', function (e) {
-                if (e.target.closest('.sr-submenu')) return;
-                var isOpen = menuItem.classList.contains('open');
-                sidebar.querySelectorAll('.sr-menu-item[data-menu].open').forEach(function (el) {
-                    el.classList.remove('open');
-                });
-                if (!isOpen) menuItem.classList.add('open');
-            });
-        });
+        // ---- Accordion menu (teclado incluso) ----
+        S.wireAccordion(sidebar);
 
         // ---- Wire submenu items ----
         sidebar.querySelectorAll('.sr-submenu-item').forEach(function (item) {

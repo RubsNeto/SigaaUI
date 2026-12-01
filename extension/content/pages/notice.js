@@ -15,26 +15,20 @@
         var formName = originalForm ? originalForm.name : '';
         var viewState = document.getElementById('javax.faces.ViewState')?.value || '';
 
-        // Extract announcements
-        // Sanitize: remove <script>/<style> tags from aviso HTML before reinjection.
-        function sanitizeAvisoHtml(html) {
-            return String(html)
-                .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
-                .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
-                .replace(/\son\w+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
-        }
-        var avisos = document.querySelectorAll('.aviso-ufj');
-        var contentHTML = '';
-        avisos.forEach(function (aviso) {
-            contentHTML += sanitizeAvisoHtml(aviso.innerHTML);
+        // Avisos: reaproveita os nós já renderizados pelo SIGAA via S.cloneSafe
+        // (sem scripts, sem atributos on*, sem URLs javascript:) em vez de
+        // reinterpretar HTML como string.
+        var contentNodes = [];
+        document.querySelectorAll('.aviso-ufj').forEach(function (aviso) {
+            Array.prototype.forEach.call(aviso.childNodes, function (n) { contentNodes.push(S.cloneSafe(n)); });
         });
 
-        // If no .aviso-ufj, try to get content from form
-        if (!contentHTML) {
-            var h2s = document.querySelectorAll('#conteudo h2');
-            h2s.forEach(function (h2) { contentHTML += '<h2>' + S.escapeHtml(h2.textContent) + '</h2>'; });
-            var divs = document.querySelectorAll('#conteudo div');
-            divs.forEach(function (d) { if (!d.closest('.aviso-ufj')) contentHTML += sanitizeAvisoHtml(d.outerHTML); });
+        // Sem .aviso-ufj: usa os blocos de nível superior de #conteudo (exceto formulários).
+        if (!contentNodes.length) {
+            document.querySelectorAll('#conteudo > h2, #conteudo > div').forEach(function (el) {
+                if (el.querySelector('form') || el.closest('form')) return;
+                contentNodes.push(S.cloneSafe(el));
+            });
         }
 
         // Extract button names
@@ -65,15 +59,13 @@
             '<div class="nr-bg"></div>' +
             '<div class="nr-card">' +
             '<div class="nr-header">' +
-            '<div class="nr-icon">' + bellIcon + '</div>' +
+            '<div class="nr-icon" aria-hidden="true">' + bellIcon + '</div>' +
             '<div class="nr-header-text">' +
             '<h1>Comunicados</h1>' +
             '<p>Leia os avisos antes de continuar</p>' +
             '</div>' +
             '</div>' +
-            '<div class="nr-content">' +
-            contentHTML +
-            '</div>' +
+            '<div class="nr-content"></div>' +
             '<div class="nr-actions">' +
             '<form method="post" action="' + S.escapeAttr(formAction) + '" style="display:contents;">' +
             '<input type="hidden" name="' + S.escapeAttr(formName) + '" value="' + S.escapeAttr(formName) + '">' +
@@ -84,8 +76,11 @@
             '</div>' +
             '</div>' +
             '<div class="nr-footer">' +
-            'SIGAA | <a href="https://' + (inst.domain || (inst.id + '.edu.br')) + '" target="_blank">' + inst.name + '</a> • Secretaria de Tecnologia da Informação' +
+            'SIGAA | <a href="' + S.escapeAttr(inst.website) + '" target="_blank" rel="noopener noreferrer">' + S.escapeHtml(inst.name) + '</a>' +
             '</div>';
+
+        var contentBox = root.querySelector('.nr-content');
+        contentNodes.forEach(function (n) { contentBox.appendChild(n); });
 
         document.body.appendChild(root);
     }

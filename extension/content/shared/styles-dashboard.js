@@ -213,7 +213,7 @@ body:has(> #sigaa-redesign) {
     margin-bottom: 24px;
     text-align: left;
 }
-.sr-greeting { font-size: 22px; font-weight: 700; color: #131E38; font-family: 'Montserrat', 'Gotham', system-ui, sans-serif; letter-spacing: -0.5px; }
+.sr-greeting { margin: 0; font-size: 22px; font-weight: 700; color: #131E38; font-family: 'Montserrat', 'Gotham', system-ui, sans-serif; letter-spacing: -0.5px; }
 .sr-greeting-sub { font-size: 13px; color: #64748b; margin-top: 4px; }
 .sr-chips { display: flex; gap: 8px; }
 .sr-chip {
@@ -281,7 +281,7 @@ body:has(> #sigaa-redesign) {
 .sr-card-icon svg { width: 14px; height: 14px; color: #1a4fa0; }
 .sr-card-title { font-size: 14px; font-weight: 600; color: #1a2233; }
 .sr-card-link {
-    font-size: 11px; color: #1a4fa0; margin-left: auto; cursor: pointer;
+    font-size: 11px; color: #1a4fa0; margin-left: auto; cursor: pointer; text-decoration: none;
     flex-shrink: 0;
 }
 .sr-card-link:hover { text-decoration: underline; }
@@ -595,7 +595,7 @@ body:has(> #sigaa-redesign) {
 .gr-header { margin-bottom: 32px; }
 .gr-student-name { font-size: 26px; font-weight: 700; color: #131E38; margin-bottom: 4px; font-family: 'Montserrat', 'Gotham', system-ui, sans-serif; letter-spacing: -0.4px; }
 .gr-student-course { font-size: 14px; color: #64748b; }
-.gr-title { font-size: 20px; font-weight: 700; color: #131E38; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; font-family: 'Montserrat', 'Gotham', system-ui, sans-serif; letter-spacing: -0.3px; }
+.gr-title { font-size: 20px; font-weight: 700; color: #131E38; margin: 0 0 24px; display: flex; align-items: center; gap: 12px; font-family: 'Montserrat', 'Gotham', system-ui, sans-serif; letter-spacing: -0.3px; }
 .gr-title svg { width: 24px; height: 24px; color: #1a4fa0; }
 .gr-semester { background: #fff; border-radius: 16px; padding: 24px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
 .gr-semester-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #e2e8f0; }
@@ -618,6 +618,7 @@ body:has(> #sigaa-redesign) {
 .gr-status { display: inline-flex; padding: 6px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
 .gr-status.approved { background: #d1fae5; color: #059669; }
 .gr-status.failed { background: #fee2e2; color: #dc2626; }
+.gr-status.pending { background: #e2e8f0; color: #334155; }
 .gr-toggle { position: fixed; bottom: 20px; right: 20px; background: #07111F; color: #fff; border: 1px solid rgba(26,79,160,0.40); padding: 12px 20px; border-radius: 30px; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 16px rgba(7,17,31,0.35); z-index: 1000001; display: flex; align-items: center; gap: 8px; }
 /* GRADES DARK THEME — GRAFITE */
 body[data-sr-theme="dark"] #grades-redesign { background: #1c1c1e !important; }
@@ -638,6 +639,7 @@ body[data-sr-theme="dark"] .gr-table .grade.medium { color: #fbbf24 !important; 
 body[data-sr-theme="dark"] .gr-table .grade.low { color: #f87171 !important; }
 body[data-sr-theme="dark"] .gr-status.approved { background: rgba(74,222,128,0.12) !important; color: #4ade80 !important; }
 body[data-sr-theme="dark"] .gr-status.failed { background: rgba(248,113,113,0.12) !important; color: #f87171 !important; }
+body[data-sr-theme="dark"] .gr-status.pending { background: rgba(148,163,184,0.15) !important; color: #cbd5e1 !important; }
 `;
 
 

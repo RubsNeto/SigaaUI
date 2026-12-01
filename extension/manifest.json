@@ -1,13 +1,18 @@
 {
   "manifest_version": 3,
   "name": "SigaaUI - Redesign Moderno do SIGAA",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "description": "Interface moderna para o portal SIGAA (UFJ e UFG): dashboard, notas e matrícula redesenhados. 100% client-side.",
   "homepage_url": "https://github.com/RubsNeto/SigaaUI",
   "browser_specific_settings": {
     "gecko": {
       "id": "sigaaui@rubsneto",
-      "strict_min_version": "128.0"
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
     }
   },
   "icons": {
@@ -34,6 +39,8 @@
         "content/shared/styles-curriculo.js",
         "content/shared/styles-turma.js",
         "content/constants.js",
+        "content/institutions/ufj.js",
+        "content/institutions/ufg.js",
         "content/router.js",
         "content/registry.js",
         "content/pages/login.js",
@@ -52,8 +59,8 @@
   ],
   "permissions": [],
   "host_permissions": [
-    "https://sigaa.sistemas.ufj.edu.br/*",
-    "https://sigaa.sistemas.ufg.br/*",
-    "https://sso.ufg.br/*"
+    "https://sigaa.sistemas.ufj.edu.br/sigaa/*",
+    "https://sigaa.sistemas.ufg.br/sigaa/*",
+    "https://sso.ufg.br/cas/*"
   ]
 }

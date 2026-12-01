@@ -65,6 +65,9 @@ export function loadPage({ html, url, inject = true, before } = {}) {
         if (a) { calls.clicks.push(a.getAttribute('href')); e.preventDefault(); }
     });
 
+    // Executa os <script> inline do fixture (ex.: variáveis do menu cmDraw), como a página real faria.
+    for (const el of window.document.querySelectorAll('script:not([src])')) window.eval(el.textContent);
+
     if (before) before(window);
 
     if (inject) {

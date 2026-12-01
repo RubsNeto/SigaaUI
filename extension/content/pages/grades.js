@@ -5,7 +5,6 @@
 (function () {
     'use strict';
     var S = window.SigaaUI = window.SigaaUI || {};
-    var I = S.Icons;
 
     function buildGrades() {
         // Extract student info
@@ -57,8 +56,7 @@
             star: '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
         };
 
-        var savedThemeGrades = localStorage.getItem('sr-theme') || 'light';
-        if (savedThemeGrades === 'dark') document.body.setAttribute('data-sr-theme', 'dark');
+        S.applySavedTheme(document.body);
 
         var style = document.createElement('style');
         style.textContent = S.Styles.GRADES_CSS;
@@ -74,14 +72,15 @@
                 '<div class="gr-semester-name">Semestre ' + S.escapeHtml(sem.name) + '</div>' +
                 '</div>' +
                 '<table class="gr-table">' +
+                '<caption class="sr-visually-hidden">Notas do semestre ' + S.escapeHtml(sem.name) + '</caption>' +
                 '<thead><tr>' +
-                '<th>Código</th><th>Disciplina</th><th style="text-align:center">Unid. 1</th><th style="text-align:center">Unid. 2</th><th style="text-align:center">Resultado</th><th style="text-align:center">Faltas</th><th>Situação</th>' +
+                '<th scope="col">Código</th><th scope="col">Disciplina</th><th scope="col" style="text-align:center">Unid. 1</th><th scope="col" style="text-align:center">Unid. 2</th><th scope="col" style="text-align:center">Resultado</th><th scope="col" style="text-align:center">Faltas</th><th scope="col">Situação</th>' +
                 '</tr></thead>' +
                 '<tbody>' +
                 sem.subjects.map(function (s) {
                     var r = parseFloat(String(s.resultado).replace(',', '.')) || 0;
                     var gc = r >= 7 ? 'high' : r >= 6 ? 'medium' : 'low';
-                    var sc = s.situacao.includes('APROVADO') ? 'approved' : 'failed';
+                    var sc = S.classifySituacao(s.situacao);
                     return '<tr>' +
                         '<td class="code">' + S.escapeHtml(s.code) + '</td>' +
                         '<td class="subject">' + S.escapeHtml(s.name) + '</td>' +
@@ -97,20 +96,16 @@
                 '</div>';
         }).join('');
 
-        var inst = S.detectInstitution();
-        var instLogoSrc = (inst && inst.logoUrl) ? inst.logoUrl : null;
-        var grLogoHtml = instLogoSrc
-            ? '<img src="' + instLogoSrc + '" alt="' + (inst.name || '') + '" style="width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(1);padding:4px;">'
-            : I.graduation;
+        var grLogoHtml = S.logoHtml(S.detectInstitution(), 'width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(1);padding:4px;');
 
         root.innerHTML =
             '<aside class="gr-sidebar">' +
             '<div class="gr-sidebar-header">' +
             '<div class="gr-logo">' + grLogoHtml + '</div>' +
             '</div>' +
-            '<nav class="gr-nav">' +
+            '<nav class="gr-nav" aria-label="Navegação">' +
             '<a class="gr-nav-item" href="/sigaa/verPortalDiscente.do">' + grIcons.home + ' Início</a>' +
-            '<a class="gr-nav-item active" href="#">' + grIcons.grades + ' Minhas Notas</a>' +
+            '<a class="gr-nav-item active" href="#" aria-current="page">' + grIcons.grades + ' Minhas Notas</a>' +
             '</nav>' +
             '<a class="gr-back" href="/sigaa/verPortalDiscente.do">' + grIcons.back + ' Voltar ao Portal</a>' +
             '</aside>' +
@@ -119,13 +114,14 @@
             '<div class="gr-student-name">' + S.escapeHtml(student.name.split(' - ')[0]) + '</div>' +
             '<div class="gr-student-course">' + S.escapeHtml(student.course) + '</div>' +
             '</div>' +
-            '<div class="gr-title">' + grIcons.grades + ' Relatório de Notas</div>' +
+            '<h1 class="gr-title">' + grIcons.grades + ' Relatório de Notas</h1>' +
             semestersHTML +
             '</main>';
 
         document.body.appendChild(root);
 
         var toggle = document.createElement('button');
+        toggle.type = 'button';
         toggle.className = 'gr-toggle';
         toggle.innerHTML = grIcons.star + ' UI Original';
         document.body.appendChild(toggle);
