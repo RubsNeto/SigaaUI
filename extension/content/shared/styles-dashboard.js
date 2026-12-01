@@ -101,7 +101,7 @@ body:has(> #sigaa-redesign) {
 }
 .sr-sidebar-header .sr-logo img { height: 60px; width: auto; max-width: 100%; object-fit: contain; filter: brightness(0) invert(1); opacity: 0.92; }
 .sr-sidebar-header .sr-logo svg { width: 36px; height: 36px; color: rgba(255,255,255,0.85); }
-.sr-sidebar-header .sr-header-sub { color: rgba(255,255,255,0.4); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+.sr-sidebar-header .sr-header-sub { color: rgba(255,255,255,0.62); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
 .sr-sidebar-content { padding: 10px 8px; flex: 1; overflow-y: auto; overflow-x: hidden; }
 .sr-sidebar-content::-webkit-scrollbar { width: 3px; }
 .sr-sidebar-content::-webkit-scrollbar-track { background: transparent; }
@@ -128,7 +128,7 @@ body:has(> #sigaa-redesign) {
     font-size: 9px;
     text-transform: uppercase;
     letter-spacing: 0.8px;
-    color: rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.58);
     font-weight: 600;
     margin-bottom: 6px;
     padding-left: 8px;
@@ -443,7 +443,7 @@ body:has(> #sigaa-redesign) {
     flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
     background: rgba(255,255,255,0.05);
     border: 1px solid rgba(255,255,255,0.08); border-radius: 8px;
-    padding: 10px 12px; color: rgba(255,255,255,0.45);
+    padding: 10px 12px; color: rgba(255,255,255,0.62);
     font-size: 11px; font-weight: 500; cursor: pointer;
     font-family: 'Montserrat', 'Gotham', system-ui, sans-serif;
     transition: all 0.2s; box-sizing: border-box; min-width: 0;
@@ -594,7 +594,7 @@ body:has(> #sigaa-redesign) {
 .gr-main { flex: 1; overflow-y: auto; padding: 32px 40px; }
 .gr-header { margin-bottom: 32px; }
 .gr-student-name { font-size: 26px; font-weight: 700; color: #131E38; margin-bottom: 4px; font-family: 'Montserrat', 'Gotham', system-ui, sans-serif; letter-spacing: -0.4px; }
-.gr-student-course { font-size: 14px; color: #64748b; }
+.gr-student-course { font-size: 14px; color: #5b6779; }
 .gr-title { font-size: 20px; font-weight: 700; color: #131E38; margin: 0 0 24px; display: flex; align-items: center; gap: 12px; font-family: 'Montserrat', 'Gotham', system-ui, sans-serif; letter-spacing: -0.3px; }
 .gr-title svg { width: 24px; height: 24px; color: #1a4fa0; }
 .gr-semester { background: #fff; border-radius: 16px; padding: 24px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
@@ -603,6 +603,18 @@ body:has(> #sigaa-redesign) {
 .gr-semester-icon svg { width: 18px; height: 18px; }
 .gr-semester-name { font-size: 18px; font-weight: 600; color: #1a2233; }
 .gr-table { width: 100%; border-collapse: collapse; }
+/* A página original fica por baixo da sobreposição: só a área do redesign rola. */
+html, body { overflow: hidden !important; }
+@media (max-width: 768px) {
+    #grades-redesign { flex-direction: column !important; }
+    .gr-sidebar { width: auto; flex-direction: row; align-items: center; gap: 12px; padding: 10px 14px; }
+    .gr-sidebar-header { padding: 0; margin: 0; border: 0; }
+    .gr-nav { display: flex; flex-direction: row; gap: 4px; margin: 0; }
+    .gr-back { display: none; }
+    .gr-main { padding: 16px; }
+    .gr-semester { padding: 16px; overflow-x: auto; }
+    .gr-table { min-width: 560px; }
+}
 .gr-table th { text-align: left; padding: 12px 16px; font-size: 11px; font-weight: 600; color: #64748b; text-transform: uppercase; background: #f8fafc; }
 .gr-table th:first-child { border-radius: 8px 0 0 8px; }
 .gr-table th:last-child { border-radius: 0 8px 8px 0; }
@@ -624,7 +636,7 @@ body:has(> #sigaa-redesign) {
 body[data-sr-theme="dark"] #grades-redesign { background: #1c1c1e !important; }
 body[data-sr-theme="dark"] .gr-main { background: #1c1c1e; }
 body[data-sr-theme="dark"] .gr-student-name { color: #e8e8e8; }
-body[data-sr-theme="dark"] .gr-student-course { color: #888888; }
+body[data-sr-theme="dark"] .gr-student-course { color: #a3a3a3; }
 body[data-sr-theme="dark"] .gr-title { color: #e8e8e8; }
 body[data-sr-theme="dark"] .gr-title svg { color: #999999; }
 body[data-sr-theme="dark"] .gr-semester { background: #252528 !important; border: 1px solid rgba(255,255,255,0.07) !important; box-shadow: 0 2px 8px rgba(0,0,0,0.4) !important; }
