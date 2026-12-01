@@ -44,7 +44,7 @@ Variações de fixture podem ser feitas no próprio teste com `fixture('x.html')
 - Que o HTML sintético é idêntico ao SIGAA de hoje — o SIGAA muda sem aviso.
 - O fluxo real de login (CAS/gov.br, reCAPTCHA) e a matrícula, que só existe no período de matrícula.
 - Experiência com leitores de tela (axe cobre só regras automatizáveis).
-- Comportamento no Firefox em execução (há apenas validação estática).
+- Comportamento no Firefox depois do login (só a página pública de login foi verificada em execução; ver abaixo).
 
 ## Checklist manual antes de uma release
 
@@ -71,4 +71,5 @@ Com a extensão carregada a partir do ZIP gerado (`npm run build`), numa conta r
 | `npm run lint:firefox` (regras do AMO ativas) | 0 erros, 13 avisos (12 × uso de `innerHTML` com valores escapados; 1 × chave de manifest não suportada pelo Firefox Android < 142) |
 | `npm run build` | ZIP com 28 arquivos validado |
 | `PW_CHANNEL=msedge npm run test:e2e` | 41/41 passando no Microsoft Edge 158 (Windows) |
+| Firefox 156 (Windows), verificação pontual e manual | ZIP instalado como add-on temporário (geckodriver/Selenium, fora do repositório); `#login-redesign` renderizado nas páginas **públicas** de login da UFJ e da UFG (CAS), adaptador e tipo de página corretos, `action` do formulário original preservado. Só GET, nada enviado, sem credenciais. Não vira teste automatizado: a regra 6 do AGENTS.md proíbe automação contra SIGAA real |
 | Validação manual no SIGAA real | **não executada** — depende do mantenedor |
