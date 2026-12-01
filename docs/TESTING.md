@@ -66,8 +66,8 @@ Com a extensão carregada a partir do ZIP gerado (`npm run build`), numa conta r
 | Suite | Resultado |
 |---|---|
 | `npm run lint` | 0 problemas |
-| `npm test` | 73/73 testes passando |
-| `npm run test:e2e` | 32/32 passando (Chromium 1248, Windows), incluindo axe em 9 páginas × 2 temas sem violações |
-| `npm run lint:firefox` | 0 erros, 13 avisos (12 × uso de `innerHTML` com valores escapados; 1 × chave de manifest não suportada pelo Firefox Android < 142) |
+| `npm test` | 75/75 testes passando |
+| `npm run test:e2e` | 41/41 passando (Chromium 1248, Windows): extensão (14), axe em 9 páginas × 2 temas sem violações (18) e site/demonstração (9) |
+| `npm run lint:firefox` (regras do AMO ativas) | 0 erros, 13 avisos (12 × uso de `innerHTML` com valores escapados; 1 × chave de manifest não suportada pelo Firefox Android < 142) |
 | `npm run build` | ZIP com 28 arquivos validado |
 | Validação manual no SIGAA real | **não executada** — depende do mantenedor |

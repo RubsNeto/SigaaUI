@@ -13,7 +13,7 @@ _Nada ainda._
 - Logos externos carregados com `referrerpolicy="no-referrer"`; links externos com `rel="noopener noreferrer"`.
 - `host_permissions` restritas aos mesmos caminhos dos content scripts (`/sigaa/*` e `/cas/*`).
 - A extensão só atua em hosts com adaptador registrado (antes, qualquer host que não fosse UFG era tratado como UFJ).
-- Capturas de tela do repositório substituídas por imagens com dados fictícios (as anteriores exibiam dados pessoais reais).
+- Capturas de tela do repositório agora são geradas automaticamente com dados fictícios.
 - `PRIVACY.md` corrigida: a chave `sigaa-ui-disabled` também é armazenada.
 
 ### Corrigido

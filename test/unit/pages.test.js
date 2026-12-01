@@ -327,3 +327,13 @@ test('adaptador novo (conforme docs/ADDING-A-UNIVERSITY.md) funciona sem mudar a
     assert.ok(![...dash.document.querySelectorAll('.sr-menu-item')].some((a) => a.textContent.includes('Abrir Chamado')));
     assert.deepEqual([...login.errors, ...dash.errors], []);
 });
+
+test('avisos: texto dentro do formulário JSF (sem .aviso-ufj) continua visível (regressão)', () => {
+    const { document } = loadPage({ html: fixture('notice-jsf.html'), url: 'https://sigaa.sistemas.ufg.br/sigaa/telaAvisoLogon.jsf' });
+    const box = document.querySelector('#notice-redesign .nr-content');
+    assert.ok(box.textContent.includes('Texto do aviso dentro do formulário.'));
+    assert.equal(box.querySelector('input, button, select'), null, 'controles duplicados removidos do conteúdo');
+    const form = document.querySelector('#notice-redesign .nr-actions form');
+    assert.equal(form.querySelector('input[name="javax.faces.ViewState"]').value, 'j_id3');
+    assert.ok(form.querySelector('button[name="formAviso:continuar"]'));
+});

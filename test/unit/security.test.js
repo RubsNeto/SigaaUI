@@ -21,6 +21,7 @@ const pages = [
     ['login-ufj.html', URLS.ufjLogin],
     ['login-ufg-cas.html', URLS.ufgLogin],
     ['notice.html', URLS.ufjNotice],
+    ['notice-jsf.html', URLS.ufjNotice],
     ['dashboard.html', URLS.ufjDashboard],
     ['grades.html', URLS.ufjGrades],
     ['selected-classes.html', URLS.ufjInner],

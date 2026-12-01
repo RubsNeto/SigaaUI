@@ -57,7 +57,7 @@ SHA-256: <de SHA256SUMS.txt>
 Ainda não publicado. Antes da primeira submissão:
 
 1. Validar manualmente no Firefox 140+ (login, portal, notas, matrícula).
-2. `npm run lint:firefox` sem erros.
+2. `npm run lint:firefox` sem erros (o script roda o validador com as regras do AMO; resultado em 01/12/2026: 0 erros, 13 avisos).
 3. https://addons.mozilla.org/developers/ → enviar o mesmo ZIP; o manifest já declara `browser_specific_settings.gecko.id` e `data_collection_permissions: { required: ["none"] }`.
 4. O AMO pode pedir o código-fonte: aponte para a tag do GitHub (não há build/minificação; o ZIP é o próprio código).
 5. Os avisos `UNSAFE_VAR_ASSIGNMENT` do validador referem-se a `innerHTML` com valores escapados por `S.escapeHtml`/`S.escapeAttr`; explique isso nas notas para o revisor.

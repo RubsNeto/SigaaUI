@@ -33,7 +33,7 @@ O SigaaUI é uma extensão de navegador open source (MIT) que moderniza a interf
 | Distribuição pública | Chrome Web Store, 16 usuários, v3.2.0 | [loja](https://chromewebstore.google.com/detail/sigaaui-redesign-moderno/npmkbciebfokcnnpbiibhjnphoacgbni) |
 | Stars / forks | 16 / 1 | [repositório](https://github.com/RubsNeto/SigaaUI) |
 | Contribuidores | 2 (1 externo, PR #1) | [contributors](https://github.com/RubsNeto/SigaaUI/graphs/contributors) |
-| Testes | 73 unitários + 32 E2E (inclui axe-core em 9 páginas × 2 temas) | [TESTING.md](TESTING.md) |
+| Testes | 75 unitários + 41 E2E (inclui axe-core em 9 páginas × 2 temas e no site) | [TESTING.md](TESTING.md) |
 | Segurança | Auditoria com 20 achados, correções e testes de XSS | [SECURITY-AUDIT.md](SECURITY-AUDIT.md) |
 | Acessibilidade | 0 violações axe (WCAG 2.2 A/AA automatizável) | [ACCESSIBILITY.md](ACCESSIBILITY.md) |
 | OpenSSF Scorecard (base) | 2,6/10 em 01/12/2026, antes das melhorias | [OPENSSF.md](OPENSSF.md) |
@@ -51,7 +51,7 @@ Fonte: página do programa e termos (`https://www.anthropic.com/claude-for-oss-t
 | ≥ 500 repositórios dependentes ou ≥ 100 pacotes dependentes | 0 — é uma extensão, não uma biblioteca | ❌ não cumprido |
 | ≥ 200.000 downloads mensais em registro público | 16 usuários na Chrome Web Store | ❌ não cumprido |
 | Committer/maintainer listado em fundação ou projeto de linguagem reconhecido | nenhum vínculo conhecido | ❌ não cumprido (não verificado além do GitHub) |
-| ≥ 100 PRs mesclados em repositórios públicos de terceiros nos últimos 12 meses | 16 PRs mesclados em repositórios de terceiros encontrados pela busca do GitHub (a contagem pode incluir repositórios privados) | ❌ não cumprido |
+| ≥ 100 PRs mesclados em repositórios públicos de terceiros nos últimos 12 meses | 0 PRs mesclados em repositórios **públicos** de terceiros nos últimos 12 meses (busca do GitHub com `--visibility public`, 01/12/2026) | ❌ não cumprido |
 | Repositório com ≥ 20 contribuidores externos únicos com PRs mesclados nos últimos 12 meses | 1 contribuidor externo (PR de mar/2026) | ❌ não cumprido |
 | Repositório mantido com OpenSSF Criticality Score ≥ 0,4 | SigaaUI: 0,21431; outros repositórios do mantenedor não foram medidos | ❌ não cumprido (para o SigaaUI) |
 

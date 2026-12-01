@@ -10,7 +10,7 @@
   },
   "scripts": {
     "lint": "eslint .",
-    "lint:firefox": "web-ext lint --source-dir extension --self-hosted",
+    "lint:firefox": "web-ext lint --source-dir extension",
     "test": "node --test \"test/unit/**/*.test.js\"",
     "test:e2e": "playwright test",
     "build": "node scripts/build.mjs",

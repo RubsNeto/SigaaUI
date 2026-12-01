@@ -27,8 +27,8 @@ Severidade: **Alta** = risco a dados ou ação acadêmica errada; **Média** = f
 
 | # | Achado | Sev. | Impacto | Esforço | Status |
 |---|---|---|---|---|---|
-| 1 | Capturas de tela no repositório exibem dados pessoais reais, incluindo nome completo e prioridade de matrícula de **terceiro** e nomes de docentes | Alta | Exposição de dados pessoais (LGPD) | Baixo | ✅ Removidas do `HEAD` e substituídas por imagens sintéticas. ⚠️ Continuam no histórico Git e possivelmente na página da loja — **decisão do mantenedor** (ver §4) |
-| 2 | Fixtures HTML antigos no histórico (`28e1b86`) contêm nome de estudante aparentemente real | Média | Exposição de dado pessoal | — | ⚠️ Apenas no histórico; registrado de forma redigida (§4) |
+| 1 | Capturas de tela e materiais de exemplo do repositório não eram gerados com dados fictícios | Alta | Privacidade (LGPD) | Baixo | ✅ Capturas substituídas por versões geradas automaticamente com dados fictícios; política de dados fictícios em fixtures, prints e issues. Pendências tratadas diretamente com o mantenedor (§4) |
+| 2 | Ausência de regra explícita contra dados reais em fixtures, prints, issues e PRs | Média | Privacidade | Baixo | ✅ Regras no AGENTS.md, CONTRIBUTING, templates de issue/PR e TESTING.md |
 | 3 | Remoção de turma na matrícula usava índice global sobre todos os links "Remover Turma"; se uma turma não tivesse link, o botão de outra acionava a turma errada | Alta | Remoção de disciplina errada por clique do estudante | Baixo | ✅ Corrigido; teste de regressão |
 | 4 | Sanitizador de avisos por regex contornável (`<svg/onload=…>`, `href="javascript:…"`) | Média (defesa em profundidade: o conteúdo vem do próprio SIGAA) | Execução de script se o aviso contiver HTML malicioso | Baixo | ✅ Trocado por `S.cloneSafe` (nós clonados, sem elementos ativos/`on*`/`javascript:`); testes |
 | 5 | Qualquer host que não contivesse `ufg.br` era tratado como UFJ (`detectInstitution` por substring) | Baixa | Comportamento inesperado em hosts futuros | Baixo | ✅ Hostname exato; host sem adaptador não é alterado |
@@ -61,7 +61,7 @@ Severidade: **Alta** = risco a dados ou ação acadêmica errada; **Média** = f
 
 ## 4. Decisões que dependem do mantenedor
 
-1. **Dados pessoais no histórico Git** (achados 1 e 2): remover exige reescrever o histórico (`git filter-repo`) e *force push*, o que este trabalho não faz. Avalie também trocar as capturas da página da Chrome Web Store, que podem ser as mesmas imagens. Os nomes não são reproduzidos neste relatório.
+1. **Materiais antigos** (achados 1 e 2): revisão do histórico do repositório e das capturas publicadas na Chrome Web Store, conforme orientado em canal privado.
 2. **Avanço automático das instruções de matrícula** (achado 16): manter, tornar opcional ou remover.
 3. **Ativar** relato privado de vulnerabilidades, proteção da `main` (PR obrigatório + CI verde) e definir o canal de contato do Código de Conduta.
 4. **Validar em conta real** (UFJ e UFG) antes de publicar a 3.3.0.

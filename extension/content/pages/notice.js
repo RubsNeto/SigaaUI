@@ -30,6 +30,16 @@
                 contentNodes.push(S.cloneSafe(el));
             });
         }
+        // Em páginas JSF o texto costuma ficar dentro do próprio <form>: clona o
+        // container e remove os controles (os botões reais ficam no formulário novo).
+        if (!contentNodes.length) {
+            var box = document.querySelector('#conteudo') || originalForm;
+            if (box) {
+                var copy = S.cloneSafe(box);
+                copy.querySelectorAll('input, button, select, textarea').forEach(function (el) { el.remove(); });
+                Array.prototype.slice.call(copy.childNodes).forEach(function (n) { contentNodes.push(n); });
+            }
+        }
 
         // Extract button names
         var dismissBtn = originalForm?.querySelector('input[type="submit"][value*="visualizar"]');
