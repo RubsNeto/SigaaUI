@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- Fixture sintética de "Turmas Abertas do Currículo" (matrícula). DADOS FICTÍCIOS. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Matrícula</title></head>
+<body>
+<div id="cabecalho">Cabeçalho original</div>
+<div id="conteudo">
+  <h2>Matrícula &gt; Turmas Abertas do Currículo</h2>
+  <table class="visualizacao">
+    <tr><th>Discente:</th><td>2026000001 - MARIA EXEMPLO DA SILVA (Prioridade: 42.5)</td></tr>
+    <tr><th>Matriz Curricular:</th><td>EXE-BI - ENGENHARIA DE EXEMPLO</td></tr>
+  </table>
+  <table><tr><td class="operacao"><a href="#ver" id="op-ver">Ver turmas selecionadas</a></td></tr></table>
+  <form id="formTurmas" method="post" action="#">
+    <table id="lista-turmas-curriculo">
+      <tbody>
+        <tr class="periodo"><td colspan="6">1º Nível</td></tr>
+        <tr class="disciplina"><td>EXE0001</td><td>EXE0001 - ALGORITMOS FICTÍCIOS</td><td>OBRIGATÓRIA</td></tr>
+        <tr class="linhaPar"><td><input type="checkbox" name="selecaoTurmas" value="1001"></td><td>A</td><td>Pessoa Docente Um</td><td>24M12</td><td>Sala 101</td></tr>
+        <tr class="linhaImpar"><td><input type="checkbox" name="selecaoTurmas" value="1002"></td><td>B</td><td>Pessoa Docente Dois</td><td>35T34</td><td>A DEFINIR</td></tr>
+        <tr class="disciplina"><td>EXE0009</td><td>EXE0009 - TÓPICOS AVANÇADOS</td><td>OPTATIVA</td><td>Pré-requisito não atendido</td></tr>
+      </tbody>
+    </table>
+    <input type="submit" name="formTurmas:adicionar" value="Adicionar Turmas">
+  </form>
+</div>
+<div id="rodape">Rodapé</div>
+</body></html>

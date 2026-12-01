@@ -1,0 +1,30 @@
+{
+  "name": "sigaaui",
+  "version": "3.3.0",
+  "private": true,
+  "description": "Ferramentas de desenvolvimento do SigaaUI (a extensão em si não usa dependências).",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "lint:firefox": "web-ext lint --source-dir extension --self-hosted",
+    "validate": "node scripts/validate-manifest.mjs",
+    "test": "node --test test/unit/",
+    "test:e2e": "playwright test",
+    "build": "node scripts/build.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "check": "npm run validate && npm run lint && npm test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.1",
+    "eslint": "10.16.0",
+    "globals": "17.14.0",
+    "jsdom": "31.0.1",
+    "web-ext": "10.8.0"
+  }
+}

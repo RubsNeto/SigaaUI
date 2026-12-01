@@ -15,8 +15,10 @@ desktop.ini
 *.swp
 *~
 
-# Node (caso adicione ferramentas no futuro)
+# Node (ferramentas de desenvolvimento)
 node_modules/
-package-lock.json
 .env
 .env.local
+dist/
+test-results/
+playwright-report/
