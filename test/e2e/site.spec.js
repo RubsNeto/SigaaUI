@@ -51,7 +51,7 @@ for (const [key, sel] of DEMO) {
 test('demonstração não envia formulários nem navega para fora', async ({ page }) => {
     await serveSite(page);
     const external = [];
-    page.on('request', (r) => { if (!r.url().startsWith(ORIGIN)) external.push(r.url()); });
+    page.on('request', (r) => { if (new URL(r.url()).origin !== ORIGIN) external.push(r.url()); });
     await page.goto(`${ORIGIN}/demo/frame.html?page=selected`);
     await page.click('#mat-btn-confirm');
     await page.goto(`${ORIGIN}/demo/frame.html?page=login`);

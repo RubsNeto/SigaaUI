@@ -55,7 +55,7 @@ test('hosts dos adaptadores e do manifest se correspondem 1:1', () => {
     const { window } = loadPage({ html: '<html><body></body></html>', url: 'https://example.org/' });
     const adapterHosts = Object.values(window.SigaaUI.INSTITUTIONS).flatMap((i) => i.hosts).sort();
     const manifestHosts = [...new Set(manifest.content_scripts.flatMap((c) => c.matches)
-        .map((m) => new URL(m.replace('*', 'x')).hostname))].sort();
+        .map((m) => new URL(m.replaceAll('*', 'x')).hostname))].sort();
     assert.deepEqual(adapterHosts, manifestHosts);
 });
 
