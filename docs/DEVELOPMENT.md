@@ -21,7 +21,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Se você já tem um Chromium (não o Chrome "de marca", que ignora `--load-extension`), aponte para ele: `CHROMIUM_PATH=/caminho/para/chrome npm run test:e2e`.
+Se você já tem um Chromium (não o Chrome "de marca", que ignora `--load-extension`), aponte para ele: `CHROMIUM_PATH=/caminho/para/chrome npm run test:e2e`. Para rodar no Microsoft Edge instalado (que ainda aceita `--load-extension`): `PW_CHANNEL=msedge npm run test:e2e`.
 
 ## Carregar a extensão para testar à mão
 

@@ -23,8 +23,9 @@ export const test = base.extend({
     // eslint-disable-next-line no-empty-pattern
     context: async ({}, use) => {
         const context = await chromium.launchPersistentContext('', {
-            channel: 'chromium',
-            executablePath: process.env.CHROMIUM_PATH || undefined,
+            // PW_CHANNEL=msedge roda no Microsoft Edge instalado (aceita --load-extension).
+            channel: process.env.PW_CHANNEL || 'chromium',
+            executablePath: process.env.PW_CHANNEL ? undefined : (process.env.CHROMIUM_PATH || undefined),
             headless: true,
             viewport: { width: 1366, height: 900 },
             args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`],

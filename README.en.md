@@ -69,7 +69,7 @@ SigaaUI reorganizes **only the presentation layer**, locally in the browser. SIG
 | Browser | Declared | Tested | Published |
 |---|---|---|---|
 | Google Chrome | ✅ Manifest V3 | ✅ automated E2E tests (Chromium) on every PR | ✅ Chrome Web Store |
-| Microsoft Edge | ✅ (Chromium) | ⏳ no dedicated test | via Chrome Web Store |
+| Microsoft Edge | ✅ (Chromium) | 🟡 full E2E suite on Edge 158 (local, 2026-12-01); store install not tested | via Chrome Web Store |
 | Brave | ✅ (Chromium) | ⏳ no dedicated test | via Chrome Web Store |
 | Mozilla Firefox | ✅ `browser_specific_settings` (140+) | 🟡 static validation only (`web-ext lint`, 0 errors) | ❌ not yet on AMO |
 

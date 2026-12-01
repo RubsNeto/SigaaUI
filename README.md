@@ -100,7 +100,7 @@ Para desativar a qualquer momento, use o botão **UI Original** na barra lateral
 | Navegador | Declarado | Testado | Publicado |
 |---|---|---|---|
 | Google Chrome | ✅ Manifest V3 | ✅ testes E2E automatizados (Chromium) a cada PR | ✅ [Chrome Web Store](https://chromewebstore.google.com/detail/sigaaui-redesign-moderno/npmkbciebfokcnnpbiibhjnphoacgbni) |
-| Microsoft Edge | ✅ (Chromium) | ⏳ sem teste dedicado | via Chrome Web Store |
+| Microsoft Edge | ✅ (Chromium) | 🟡 suíte E2E completa no Edge 158 (local, 01/12/2026); instalação pela loja não testada | via Chrome Web Store |
 | Brave | ✅ (Chromium) | ⏳ sem teste dedicado | via Chrome Web Store |
 | Mozilla Firefox | ✅ `browser_specific_settings` (140+) | 🟡 só validação estática (`web-ext lint`, 0 erros) | ❌ ainda não publicado no AMO |
 
