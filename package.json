@@ -15,6 +15,7 @@
     "test:e2e": "playwright test",
     "build": "node scripts/build.mjs",
     "screenshots": "node scripts/screenshots.mjs",
+    "build:site": "node scripts/build-site.mjs",
     "check": "npm run lint && npm test && npm run lint:firefox && npm run build"
   },
   "devDependencies": {
