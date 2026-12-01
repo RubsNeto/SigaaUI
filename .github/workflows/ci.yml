@@ -94,5 +94,6 @@ jobs:
             --exclude '^https://(sipac|sigrh|sigeleicao|sigeventos|sigadmin)\.'
             --exclude 'chromewebstore\.google\.com' --exclude 'addons\.mozilla\.org/.*/developers'
             --exclude '^https://github\.com/RubsNeto/SigaaUI/' --exclude '^javascript:'
+            --exclude '^https://api\.scorecard\.dev/'
             './**/*.md' './site/**/*.html'
           fail: true
