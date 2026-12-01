@@ -1,6 +1,5 @@
 // SigaaUI — Router
 // Detecção de página atual via URL e DOM
-// Lógica extraída literalmente de content.js L11-38
 
 (function () {
     'use strict';
@@ -13,6 +12,13 @@
     S.detectPage = function detectPage() {
         var path = location.pathname;
         var search = location.search;
+
+        // Ponto de extensão: um adaptador pode reconhecer páginas com layout próprio.
+        var inst = S.detectInstitution && S.detectInstitution();
+        if (inst && typeof inst.detectPage === 'function') {
+            var custom = inst.detectPage(location, document);
+            if (custom) return custom;
+        }
 
         // UFG uses SSO CAS
         if (path.includes('/cas/login')) {

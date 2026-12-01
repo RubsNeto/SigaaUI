@@ -1,0 +1,102 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Menor privilégio: nenhum job escreve no repositório.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Lint, testes e pacote
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: ESLint
+        run: npm run lint
+      - name: Testes unitários (jsdom + fixtures sintéticas)
+        run: npm test
+      - name: Lint para Firefox / AMO (web-ext)
+        run: npm run lint:firefox
+      - name: Auditoria de dependências
+        run: npm audit --audit-level=high
+      - name: Empacotar e validar o ZIP
+        run: npm run build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sigaaui-zip
+          path: dist/
+          if-no-files-found: error
+
+  e2e:
+    name: E2E no Chromium (extensão carregada) + axe-core
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Espelhos do apt do runner às vezes falham; o Chromium costuma rodar sem os pacotes extras.
+      - run: npx playwright install --with-deps chromium || npx playwright install chromium
+      - run: npm run test:e2e
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+
+  secrets:
+    name: Varredura de segredos (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: false
+
+  links:
+    name: Links da documentação
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Montar o site (copia ícone e capturas usados pelas páginas)
+        run: node scripts/build-site.mjs
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --no-progress --max-retries 3 --accept 200,206,429
+            --exclude-path node_modules --exclude-path test/fixtures
+            --exclude '^https://sigaa\.' --exclude '^https://sso\.ufg\.br'
+            --exclude '^https://(sipac|sigrh|sigeleicao|sigeventos|sigadmin)\.'
+            --exclude 'chromewebstore\.google\.com' --exclude 'addons\.mozilla\.org/.*/developers'
+            --exclude '^https://github\.com/RubsNeto/SigaaUI/' --exclude '^javascript:'
+            --exclude '^https://api\.scorecard\.dev/'
+            './**/*.md' './dist-site/*.html'
+          fail: true

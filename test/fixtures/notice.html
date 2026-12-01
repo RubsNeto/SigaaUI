@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<!-- Fixture sintética da tela de avisos pós-login. DADOS FICTÍCIOS. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Avisos</title></head>
+<body>
+<div id="conteudo">
+  <div class="aviso-ufj">
+    <h2>Comunicado fictício</h2>
+    <p>Prazo de rematrícula: <a href="/sigaa/calendario.jsf">ver calendário</a>.</p>
+  </div>
+  <form name="formAviso" id="formAviso" method="post" action="/sigaa/telaAvisoLogon.jsf">
+    <input type="hidden" name="formAviso" value="formAviso">
+    <input type="hidden" id="javax.faces.ViewState" name="javax.faces.ViewState" value="j_id9">
+    <input type="submit" name="formAviso:naoVer" value="Não visualizar mais">
+    <input type="submit" name="formAviso:continuar" value="Continuar &gt;&gt;">
+  </form>
+</div>
+</body></html>

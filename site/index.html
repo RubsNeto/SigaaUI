@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SigaaUI — interface moderna para o SIGAA</title>
+<meta name="description" content="Extensão de navegador open source que redesenha o SIGAA: login, portal, notas e matrícula mais claros e acessíveis. Sem coleta de dados.">
+<link rel="icon" href="icon128.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top">
+  <div class="wrap row">
+    <a class="brand" href="./"><img src="icon128.png" alt="" width="28" height="28"> SigaaUI</a>
+    <nav aria-label="Seções">
+      <a href="#recursos">Recursos</a>
+      <a href="demo.html">Demonstração</a>
+      <a href="#universidades">Universidades</a>
+      <a href="#privacidade">Privacidade</a>
+      <a href="https://github.com/RubsNeto/SigaaUI">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Open source · MIT · 100% no navegador</p>
+      <h1>O SIGAA, com uma interface que dá gosto de usar.</h1>
+      <p class="lead">O SigaaUI é uma extensão gratuita que redesenha login, portal do discente, notas e matrícula do SIGAA — com modo escuro, foco em acessibilidade e <strong>nenhuma coleta de dados</strong>.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://chromewebstore.google.com/detail/sigaaui-redesign-moderno/npmkbciebfokcnnpbiibhjnphoacgbni">Instalar no Chrome</a>
+        <a class="btn" href="demo.html">Ver demonstração</a>
+      </div>
+      <p class="note">Projeto comunitário de estudantes. Não é oficial das universidades nem da equipe do SIGAA.</p>
+      <figure class="shot">
+        <img src="screenshots/dashboard.png" alt="Portal do discente redesenhado com turmas, atividades, perfil e índices em cartões" width="1280" height="800">
+        <figcaption>Captura com dados fictícios.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="recursos">
+    <div class="wrap">
+      <h2>O que muda</h2>
+      <p class="sub">O SIGAA continua fazendo tudo — autenticação, regras e envio de formulários. O SigaaUI muda só o que você vê.</p>
+      <div class="grid">
+        <article><h3>Portal organizado</h3><p>Turmas, atividades ordenadas por prazo, fórum, progresso do curso e índices acadêmicos em cartões.</p></article>
+        <article><h3>Notas legíveis</h3><p>Boletim por semestre com destaque de aprovação e reprovação, utilizável no celular.</p></article>
+        <article><h3>Matrícula clara</h3><p>Grade de horários colorida, turmas agrupadas por período e pré-requisitos sinalizados.</p></article>
+        <article><h3>Modo escuro</h3><p>Tema claro ou escuro, com contraste verificado nos dois.</p></article>
+        <article><h3>Acessível</h3><p>Navegação por teclado, foco visível, rótulos para leitores de tela e respeito a movimento reduzido.</p></article>
+        <article><h3>Reversível</h3><p>Um clique em “UI Original” volta à interface padrão; outro clique traz o redesign de volta.</p></article>
+      </div>
+      <div class="gallery">
+        <figure><img src="screenshots/matricula.png" alt="Turmas selecionadas com grade de horários" loading="lazy" width="1280" height="800"><figcaption>Matrícula — turmas selecionadas</figcaption></figure>
+        <figure><img src="screenshots/dashboard-dark.png" alt="Portal no modo escuro" loading="lazy" width="1280" height="800"><figcaption>Modo escuro</figcaption></figure>
+        <figure><img src="screenshots/login.png" alt="Tela de login redesenhada" loading="lazy" width="1280" height="800"><figcaption>Login</figcaption></figure>
+        <figure><img src="screenshots/notas.png" alt="Relatório de notas" loading="lazy" width="1280" height="800"><figcaption>Relatório de notas</figcaption></figure>
+      </div>
+      <p class="note">Todas as capturas usam dados fictícios. A demonstração interativa roda o código real da extensão sobre páginas sintéticas.</p>
+    </div>
+  </section>
+
+  <section id="universidades" class="alt">
+    <div class="wrap">
+      <h2>Universidades</h2>
+      <table>
+        <caption class="vh">Status por instituição</caption>
+        <thead><tr><th scope="col">Instituição</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><td>UFJ — Universidade Federal de Jataí</td><td><span class="tag ok">Suporte confirmado</span></td></tr>
+          <tr><td>UFG — Universidade Federal de Goiás</td><td><span class="tag part">Compatibilidade parcial</span></td></tr>
+          <tr><td>Outras instituições com SIGAA</td><td><span class="tag none">Não avaliadas</span></td></tr>
+        </tbody>
+      </table>
+      <p>Sua universidade usa SIGAA? Você pode adicioná-la em uma tarde — <a href="https://github.com/RubsNeto/SigaaUI/blob/main/docs/ADDING-A-UNIVERSITY.md">veja o guia</a> e a <a href="https://github.com/RubsNeto/SigaaUI/blob/main/docs/UNIVERSITY-COMPATIBILITY.md">matriz de compatibilidade</a>.</p>
+    </div>
+  </section>
+
+  <section id="instalar">
+    <div class="wrap two">
+      <div>
+        <h2>Instalação</h2>
+        <ol>
+          <li><strong>Chrome, Edge ou Brave:</strong> instale pela <a href="https://chromewebstore.google.com/detail/sigaaui-redesign-moderno/npmkbciebfokcnnpbiibhjnphoacgbni">Chrome Web Store</a>.</li>
+          <li>Abra o SIGAA da sua instituição normalmente.</li>
+          <li>Pronto. Para voltar ao visual original, use “UI Original”.</li>
+        </ol>
+        <p class="note">Firefox: suporte experimental (140+), ainda não publicado no Mozilla Add-ons. <a href="https://github.com/RubsNeto/SigaaUI#-instalação">Instalação manual</a>.</p>
+      </div>
+      <div id="privacidade">
+        <h2>Privacidade</h2>
+        <ul class="checks">
+          <li>Nenhum dado sai do seu navegador.</li>
+          <li>Sua senha nunca é lida nem armazenada — vai direto ao SIGAA.</li>
+          <li>Sem servidor, analytics, anúncios ou rastreamento.</li>
+          <li>Só duas preferências locais: tema e “UI desativada”.</li>
+          <li>Código aberto para qualquer pessoa auditar.</li>
+        </ul>
+        <p><a href="https://github.com/RubsNeto/SigaaUI/blob/main/PRIVACY.md">Política de privacidade completa</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <h2>Perguntas frequentes</h2>
+      <details><summary>A extensão é oficial?</summary><p>Não. É um projeto comunitário, sem afiliação com as universidades, suas equipes de TI ou a equipe do SIGAA.</p></details>
+      <details><summary>Ela pode fazer minha matrícula sozinha?</summary><p>Não, e não fará. Toda ação (confirmar, remover turma, enviar formulário) continua sendo um clique seu nos botões originais do SIGAA.</p></details>
+      <details><summary>Algo quebrou depois de uma atualização do SIGAA. E agora?</summary><p>Clique em “UI Original” para continuar usando o SIGAA e <a href="https://github.com/RubsNeto/SigaaUI/issues/new/choose">relate o problema</a> — sem prints com dados pessoais.</p></details>
+      <details><summary>Posso usar no celular?</summary><p>Navegadores móveis comuns não aceitam extensões da Chrome Web Store. As páginas redesenhadas são responsivas para quem usa navegadores que aceitam extensões.</p></details>
+      <details><summary>Como ajudo?</summary><p>Teste na sua universidade, sugira melhorias ou contribua com código — veja o <a href="https://github.com/RubsNeto/SigaaUI/blob/main/CONTRIBUTING.md">guia de contribuição</a>.</p></details>
+    </div>
+  </section>
+
+  <section id="contribuir">
+    <div class="wrap center">
+      <h2>Feito por estudantes. Aberto a todos.</h2>
+      <p class="sub">JavaScript puro, sem dependências, com testes e CI. Uma ótima primeira contribuição open source.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/RubsNeto/SigaaUI">Ver no GitHub</a>
+        <a class="btn" href="https://github.com/RubsNeto/SigaaUI/labels/good%20first%20issue">Issues para começar</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>SigaaUI · Licença MIT · <a href="https://github.com/RubsNeto/SigaaUI/blob/main/README.en.md" hreflang="en">English</a></span>
+    <span>SIGAA é desenvolvido pela UFRN; marcas pertencem às instituições.</span>
+  </div>
+</footer>
+</body>
+</html>

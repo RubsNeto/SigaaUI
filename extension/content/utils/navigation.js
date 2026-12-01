@@ -24,9 +24,9 @@
             if (text === displayText && typeof item[2] === 'string' && item[2].indexOf(':A]') !== -1) {
                 return item[2];
             }
-            // item[5+] são sub-menus
+            // item[5+] são sub-menus: aceita tanto um item JSCookMenu quanto uma lista de itens
             for (var j = 5; j < item.length; j++) {
-                var found = S.findMenuAction(item[j], displayText);
+                var found = S.findMenuAction([item[j]], displayText) || S.findMenuAction(item[j], displayText);
                 if (found) return found;
             }
         }

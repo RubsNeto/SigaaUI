@@ -68,7 +68,7 @@
     letter-spacing: -0.5px;
 }
 .lr-subtitle {
-    font-size: 13px; color: #94a3b8;
+    font-size: 13px; color: #5b6779;
 }
 
 /* Form */
@@ -144,7 +144,7 @@
 .lr-forgot {
     display: block; text-align: center;
     margin-top: 18px; font-size: 13px;
-    color: #94a3b8; text-decoration: none; font-weight: 500;
+    color: #5b6779; text-decoration: none; font-weight: 500;
     transition: color 0.2s;
     position: relative; z-index: 1;
 }
@@ -273,7 +273,7 @@
     letter-spacing: -0.3px;
 }
 .nr-header-text p {
-    font-size: 13px; color: #94a3b8;
+    font-size: 13px; color: #5b6779;
 }
 
 /* Content */
@@ -294,7 +294,7 @@
 }
 .nr-content h2:first-child { margin-top: 0; padding-top: 0; border-top: none; }
 .nr-content a {
-    color: #17428c; text-decoration: none;
+    color: #17428c; text-decoration: underline;
 }
 .nr-content a:hover { text-decoration: underline; }
 .nr-content img { max-width: 20px; vertical-align: middle; margin-right: 4px; }

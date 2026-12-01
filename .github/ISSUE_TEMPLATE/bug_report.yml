@@ -1,0 +1,71 @@
+name: Relatar um problema (bug)
+description: Algo no SigaaUI não funciona ou quebrou uma página do SIGAA.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por ajudar! **Antes de enviar, remova dados pessoais** de prints, HTML e logs:
+        nome, matrícula, CPF, e-mail, notas, foto, nomes de colegas e de professores.
+        Borre ou substitua por valores fictícios. Nunca envie senha, cookies ou tokens.
+  - type: dropdown
+    id: universidade
+    attributes:
+      label: Universidade
+      options: [UFJ, UFG, Outra (especifique abaixo)]
+    validations:
+      required: true
+  - type: input
+    id: pagina
+    attributes:
+      label: Página do SIGAA
+      description: Nome da tela e o caminho da URL **sem parâmetros** (por exemplo, /sigaa/portais/discente/discente.jsf).
+      placeholder: Portal do Discente — /sigaa/portais/discente/discente.jsf
+    validations:
+      required: true
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que aconteceu e o que você esperava?
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. Entrar no SIGAA
+        2. Abrir Ensino > ...
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: navegador
+    attributes:
+      label: Navegador e versão
+      placeholder: Chrome 140, Edge 140, Firefox 145...
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do SigaaUI
+      description: Em chrome://extensions ou about:addons.
+      placeholder: 3.3.0
+  - type: dropdown
+    id: ui-original
+    attributes:
+      label: O problema some ao clicar em "UI Original"?
+      options: [Sim, Não, Não testei]
+  - type: textarea
+    id: anexos
+    attributes:
+      label: Prints ou trechos de HTML (anonimizados)
+      description: Só depois de remover os dados pessoais. Trechos de console com "[SigaaUI]" ajudam muito.
+  - type: checkboxes
+    id: privacidade
+    attributes:
+      label: Privacidade
+      options:
+        - label: Removi dados pessoais (meus e de terceiros) de tudo que anexei.
+          required: true

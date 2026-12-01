@@ -5,7 +5,6 @@
 (function () {
     'use strict';
     var S = window.SigaaUI = window.SigaaUI || {};
-    var I = S.Icons;
 
     S.transformTurmasCurriculo = function transformTurmasCurriculo() {
         var conteudo = document.querySelector('#conteudo');
@@ -69,7 +68,7 @@
                 // Discipline row
                 if (tr.classList.contains('disciplina')) {
                     var tds = tr.querySelectorAll('td');
-                    var code = '', name = '', type = '', equiv = null, blocked = false, blockMsg = '';
+                    var code = '', name, type = '', equiv = null, blocked = false, blockMsg = '';
                     tds.forEach(function (td) {
                         var txt = td.textContent.trim();
                         if (/^[A-Z]{2,4}\d{3,5}$/.test(txt)) code = txt;
@@ -103,7 +102,7 @@
                 }
                 // Turma data row
                 if ((tr.classList.contains('linhaPar') || tr.classList.contains('linhaImpar')) && currentDisc && !currentDisc.blocked) {
-                    var tds = tr.querySelectorAll('td');
+                    tds = tr.querySelectorAll('td');
                     if (tds.length < 4) return;
                     var checkbox = tr.querySelector('input[type="checkbox"]');
                     var turmaLetter = '';
@@ -245,7 +244,7 @@
                     var c = colors[colorIdx % 5];
                     colorIdx++;
                     periodsHTML += '<div class="tc-turma">';
-                    periodsHTML += '<input type="checkbox" name="selecaoTurmas" class="tc-check" value="' + S.escapeAttr(turma.checkValue) + '"/>';
+                    periodsHTML += '<input type="checkbox" name="selecaoTurmas" class="tc-check" value="' + S.escapeAttr(turma.checkValue) + '" aria-label="Selecionar ' + S.escapeAttr(disc.code + ' ' + turma.name) + '"/>';
                     periodsHTML += '<div class="tc-turma-badge ' + c + '">' + S.escapeHtml(turma.letter) + '</div>';
                     periodsHTML += '<div class="tc-turma-info">';
                     periodsHTML += '<div class="tc-turma-name">' + S.escapeHtml(turma.name);
@@ -261,7 +260,7 @@
                         periodsHTML += '<div class="tc-turma-tag' + (turma.localTbd ? ' loc-tbd' : '') + '">' + svgPin + S.escapeHtml(turma.local) + '</div>';
                     }
                     periodsHTML += '</div>';
-                    periodsHTML += '<button class="tc-turma-zoom" title="Ver detalhes">' + svgZoom + '</button>';
+                    periodsHTML += '<button type="button" class="tc-turma-zoom" title="Ver detalhes" aria-label="Ver detalhes da ' + S.escapeAttr(turma.name) + '">' + svgZoom + '</button>';
                     periodsHTML += '</div>';
                 });
             });
@@ -271,8 +270,8 @@
 
         // ---- Build sticky footer ----
         var footerHTML = '<div class="tc-footer-cta">' +
-            '<div class="tc-footer-info"><span class="tc-selected-count">0</span> turmas selecionadas</div>' +
-            '<button class="tc-btn-confirm" id="tc-btn-add">' + svgPlus + ' Adicionar Turmas</button>' +
+            '<div class="tc-footer-info" aria-live="polite"><span class="tc-selected-count">0</span> turmas selecionadas</div>' +
+            '<button type="button" class="tc-btn-confirm" id="tc-btn-add">' + svgPlus + ' Adicionar Turmas</button>' +
             '</div>';
 
         // ---- Assemble full page ----
@@ -301,9 +300,9 @@
                 var hiddenForm = hiddenDiv.querySelector('form');
                 if (!hiddenForm) return;
                 hiddenForm.querySelectorAll('input[name="selecaoTurmas"]').forEach(function (cb) { cb.checked = false; });
-                document.querySelectorAll('.tc-check:checked').forEach(function (cb) {
-                    var origCb = hiddenForm.querySelector('input[name="selecaoTurmas"][value="' + cb.value + '"]');
-                    if (origCb) origCb.checked = true;
+                var selected = Array.prototype.map.call(document.querySelectorAll('.tc-check:checked'), function (cb) { return cb.value; });
+                hiddenForm.querySelectorAll('input[name="selecaoTurmas"]').forEach(function (origCb) {
+                    if (selected.indexOf(origCb.value) !== -1) origCb.checked = true;
                 });
                 var submitBtn = hiddenForm.querySelector('input[type="submit"], button[type="submit"]');
                 if (submitBtn) submitBtn.click();

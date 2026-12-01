@@ -92,11 +92,17 @@
             savedForms.style.display = 'none';
         }
 
+        // Cada turma guarda o clone do SEU formulário de remoção. Antes, o botão
+        // usava um índice global sobre todos os links "Remover Turma"; se alguma
+        // turma não tivesse link, o clique removia a turma errada.
         var deleteForms = [];
         turmas.forEach(function (t) {
             if (t.delBtn) {
                 var form = t.delBtn.closest('form');
-                if (form) deleteForms.push(form.cloneNode(true));
+                if (form) {
+                    t.delForm = form.cloneNode(true);
+                    deleteForms.push(t.delForm);
+                }
             }
         });
 
@@ -202,7 +208,7 @@
                 '<div class="mat-turma-stat"><div class="mat-turma-stat-val">' + S.escapeHtml(t.pos) + '</div><div class="mat-turma-stat-lbl">Pos</div></div>' +
                 '<div class="mat-turma-stat"><div class="mat-turma-stat-val green">' + S.escapeHtml(t.vagas) + '</div><div class="mat-turma-stat-lbl">Vagas</div></div>' +
                 '</div>' +
-                '<button class="mat-turma-del" data-idx="' + idx + '" title="Remover">' + svgDel + '</button>' +
+                (t.delForm ? '<button type="button" class="mat-turma-del" data-idx="' + idx + '" title="Remover" aria-label="Remover turma ' + S.escapeAttr(t.code + ' ' + t.letter) + '">' + svgDel + '</button>' : '') +
                 '</div>';
         });
 
@@ -229,10 +235,10 @@
             '<div class="mat-page-sub">Revise suas turmas e confirme a solicitação de matrícula</div></div>' +
             '<div class="mat-breadcrumb"><a href="/sigaa/verPortalDiscente.do">Portal</a> <span>\u203a</span> Matrícula \u203a Turmas Selecionadas</div>' +
             '</div>' +
-            '<div class="mat-alert">' +
+            '<div class="mat-alert" role="note">' +
             '<div class="mat-alert-icon">' + svgWarn + '</div>' +
             '<div><b>Para efetivar sua solicitação é necessário pressionar "Confirmar Solicitação".</b> Após a confirmação será possível imprimir o comprovante.</div>' +
-            '<button class="mat-alert-close" type="button" id="mat-alert-close">✕</button>' +
+            '<button class="mat-alert-close" type="button" id="mat-alert-close" aria-label="Fechar aviso">✕</button>' +
             '</div>' +
             '<div class="mat-chips">' +
             '<div class="mat-chip"><div class="mat-chip-icon ci-user">' + I.user + '</div><div><div class="mat-chip-label">Discente</div><div class="mat-chip-value">' + S.escapeHtml(studentName || 'Aluno') + '</div></div></div>' +
@@ -288,9 +294,9 @@
         // Wire up delete buttons to original remove forms
         conteudo.querySelectorAll('.mat-turma-del').forEach(function (btn) {
             btn.addEventListener('click', function () {
-                var idx = parseInt(btn.getAttribute('data-idx'), 10);
-                var allDelLinks = hiddenDiv.querySelectorAll('a[title="Remover Turma"]');
-                if (allDelLinks[idx]) allDelLinks[idx].click();
+                var t = turmas[parseInt(btn.getAttribute('data-idx'), 10)];
+                var link = t && t.delForm && t.delForm.querySelector('a[title*="Remover"]');
+                if (link) link.click();
             });
         });
 

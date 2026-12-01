@@ -101,7 +101,7 @@ body:has(> #sigaa-redesign) {
 }
 .sr-sidebar-header .sr-logo img { height: 60px; width: auto; max-width: 100%; object-fit: contain; filter: brightness(0) invert(1); opacity: 0.92; }
 .sr-sidebar-header .sr-logo svg { width: 36px; height: 36px; color: rgba(255,255,255,0.85); }
-.sr-sidebar-header .sr-header-sub { color: rgba(255,255,255,0.4); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+.sr-sidebar-header .sr-header-sub { color: rgba(255,255,255,0.62); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
 .sr-sidebar-content { padding: 10px 8px; flex: 1; overflow-y: auto; overflow-x: hidden; }
 .sr-sidebar-content::-webkit-scrollbar { width: 3px; }
 .sr-sidebar-content::-webkit-scrollbar-track { background: transparent; }
@@ -128,7 +128,7 @@ body:has(> #sigaa-redesign) {
     font-size: 9px;
     text-transform: uppercase;
     letter-spacing: 0.8px;
-    color: rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.58);
     font-weight: 600;
     margin-bottom: 6px;
     padding-left: 8px;
@@ -213,7 +213,7 @@ body:has(> #sigaa-redesign) {
     margin-bottom: 24px;
     text-align: left;
 }
-.sr-greeting { font-size: 22px; font-weight: 700; color: #131E38; font-family: 'Montserrat', 'Gotham', system-ui, sans-serif; letter-spacing: -0.5px; }
+.sr-greeting { margin: 0; font-size: 22px; font-weight: 700; color: #131E38; font-family: 'Montserrat', 'Gotham', system-ui, sans-serif; letter-spacing: -0.5px; }
 .sr-greeting-sub { font-size: 13px; color: #64748b; margin-top: 4px; }
 .sr-chips { display: flex; gap: 8px; }
 .sr-chip {
@@ -281,7 +281,7 @@ body:has(> #sigaa-redesign) {
 .sr-card-icon svg { width: 14px; height: 14px; color: #1a4fa0; }
 .sr-card-title { font-size: 14px; font-weight: 600; color: #1a2233; }
 .sr-card-link {
-    font-size: 11px; color: #1a4fa0; margin-left: auto; cursor: pointer;
+    font-size: 11px; color: #1a4fa0; margin-left: auto; cursor: pointer; text-decoration: none;
     flex-shrink: 0;
 }
 .sr-card-link:hover { text-decoration: underline; }
@@ -443,7 +443,7 @@ body:has(> #sigaa-redesign) {
     flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
     background: rgba(255,255,255,0.05);
     border: 1px solid rgba(255,255,255,0.08); border-radius: 8px;
-    padding: 10px 12px; color: rgba(255,255,255,0.45);
+    padding: 10px 12px; color: rgba(255,255,255,0.62);
     font-size: 11px; font-weight: 500; cursor: pointer;
     font-family: 'Montserrat', 'Gotham', system-ui, sans-serif;
     transition: all 0.2s; box-sizing: border-box; min-width: 0;
@@ -594,8 +594,8 @@ body:has(> #sigaa-redesign) {
 .gr-main { flex: 1; overflow-y: auto; padding: 32px 40px; }
 .gr-header { margin-bottom: 32px; }
 .gr-student-name { font-size: 26px; font-weight: 700; color: #131E38; margin-bottom: 4px; font-family: 'Montserrat', 'Gotham', system-ui, sans-serif; letter-spacing: -0.4px; }
-.gr-student-course { font-size: 14px; color: #64748b; }
-.gr-title { font-size: 20px; font-weight: 700; color: #131E38; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; font-family: 'Montserrat', 'Gotham', system-ui, sans-serif; letter-spacing: -0.3px; }
+.gr-student-course { font-size: 14px; color: #5b6779; }
+.gr-title { font-size: 20px; font-weight: 700; color: #131E38; margin: 0 0 24px; display: flex; align-items: center; gap: 12px; font-family: 'Montserrat', 'Gotham', system-ui, sans-serif; letter-spacing: -0.3px; }
 .gr-title svg { width: 24px; height: 24px; color: #1a4fa0; }
 .gr-semester { background: #fff; border-radius: 16px; padding: 24px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
 .gr-semester-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #e2e8f0; }
@@ -603,6 +603,18 @@ body:has(> #sigaa-redesign) {
 .gr-semester-icon svg { width: 18px; height: 18px; }
 .gr-semester-name { font-size: 18px; font-weight: 600; color: #1a2233; }
 .gr-table { width: 100%; border-collapse: collapse; }
+/* A página original fica por baixo da sobreposição: só a área do redesign rola. */
+html, body { overflow: hidden !important; }
+@media (max-width: 768px) {
+    #grades-redesign { flex-direction: column !important; }
+    .gr-sidebar { width: auto; flex-direction: row; align-items: center; gap: 12px; padding: 10px 14px; }
+    .gr-sidebar-header { padding: 0; margin: 0; border: 0; }
+    .gr-nav { display: flex; flex-direction: row; gap: 4px; margin: 0; }
+    .gr-back { display: none; }
+    .gr-main { padding: 16px; }
+    .gr-semester { padding: 16px; overflow-x: auto; }
+    .gr-table { min-width: 560px; }
+}
 .gr-table th { text-align: left; padding: 12px 16px; font-size: 11px; font-weight: 600; color: #64748b; text-transform: uppercase; background: #f8fafc; }
 .gr-table th:first-child { border-radius: 8px 0 0 8px; }
 .gr-table th:last-child { border-radius: 0 8px 8px 0; }
@@ -618,12 +630,13 @@ body:has(> #sigaa-redesign) {
 .gr-status { display: inline-flex; padding: 6px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
 .gr-status.approved { background: #d1fae5; color: #059669; }
 .gr-status.failed { background: #fee2e2; color: #dc2626; }
+.gr-status.pending { background: #e2e8f0; color: #334155; }
 .gr-toggle { position: fixed; bottom: 20px; right: 20px; background: #07111F; color: #fff; border: 1px solid rgba(26,79,160,0.40); padding: 12px 20px; border-radius: 30px; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 16px rgba(7,17,31,0.35); z-index: 1000001; display: flex; align-items: center; gap: 8px; }
 /* GRADES DARK THEME — GRAFITE */
 body[data-sr-theme="dark"] #grades-redesign { background: #1c1c1e !important; }
 body[data-sr-theme="dark"] .gr-main { background: #1c1c1e; }
 body[data-sr-theme="dark"] .gr-student-name { color: #e8e8e8; }
-body[data-sr-theme="dark"] .gr-student-course { color: #888888; }
+body[data-sr-theme="dark"] .gr-student-course { color: #a3a3a3; }
 body[data-sr-theme="dark"] .gr-title { color: #e8e8e8; }
 body[data-sr-theme="dark"] .gr-title svg { color: #999999; }
 body[data-sr-theme="dark"] .gr-semester { background: #252528 !important; border: 1px solid rgba(255,255,255,0.07) !important; box-shadow: 0 2px 8px rgba(0,0,0,0.4) !important; }
@@ -638,6 +651,7 @@ body[data-sr-theme="dark"] .gr-table .grade.medium { color: #fbbf24 !important; 
 body[data-sr-theme="dark"] .gr-table .grade.low { color: #f87171 !important; }
 body[data-sr-theme="dark"] .gr-status.approved { background: rgba(74,222,128,0.12) !important; color: #4ade80 !important; }
 body[data-sr-theme="dark"] .gr-status.failed { background: rgba(248,113,113,0.12) !important; color: #f87171 !important; }
+body[data-sr-theme="dark"] .gr-status.pending { background: rgba(148,163,184,0.15) !important; color: #cbd5e1 !important; }
 `;
 
 

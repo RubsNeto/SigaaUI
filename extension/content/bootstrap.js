@@ -11,6 +11,9 @@
     var S = window.SigaaUI;
     if (!S) return;
 
+    // Só atua em hosts com adaptador registrado (content/institutions/).
+    if (!S.detectInstitution()) return;
+
     // Usuário desativou a UI moderna neste domínio: apenas exibe botão para religar
     if (S.isUIDisabled && S.isUIDisabled()) {
         if (S.renderEnableButton) S.renderEnableButton();
@@ -21,6 +24,7 @@
         try {
             var pageType = S.detectPage();
             if (pageType && S.pageHandlers[pageType]) {
+                S.injectBaseCss();
                 S.pageHandlers[pageType]();
             }
         } catch (err) {

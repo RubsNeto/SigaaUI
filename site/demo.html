@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demonstração — SigaaUI</title>
+<meta name="description" content="Demonstração interativa do SigaaUI com dados fictícios, sem login institucional.">
+<link rel="icon" href="icon128.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top">
+  <div class="wrap row">
+    <a class="brand" href="./"><img src="icon128.png" alt="" width="28" height="28"> SigaaUI</a>
+    <nav aria-label="Seções"><a href="./">Início</a><a href="https://github.com/RubsNeto/SigaaUI">GitHub</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <section>
+    <div class="wrap">
+      <h1>Demonstração interativa</h1>
+      <p class="banner"><strong>Dados fictícios.</strong> Esta página roda o código real da extensão sobre páginas sintéticas que imitam a estrutura do SIGAA. Não há conexão com nenhuma universidade; navegação e envio de formulários estão desativados.</p>
+      <div class="demo-bar" role="group" aria-label="Escolha a página">
+        <button type="button" data-page="dashboard" aria-pressed="true">Portal do discente</button>
+        <button type="button" data-page="login">Login</button>
+        <button type="button" data-page="grades">Notas</button>
+        <button type="button" data-page="selected">Matrícula</button>
+        <button type="button" data-page="curriculum">Turmas do currículo</button>
+        <button type="button" data-page="notice">Avisos</button>
+      </div>
+      <iframe class="demo-frame" id="frame" title="Demonstração do SigaaUI" src="demo/frame.html?page=dashboard"></iframe>
+      <p class="note">Dica: experimente o botão de tema (lua) na barra lateral e a navegação por teclado (Tab, Enter).</p>
+    </div>
+  </section>
+</main>
+<script src="demo/demo.js"></script>
+</body>
+</html>

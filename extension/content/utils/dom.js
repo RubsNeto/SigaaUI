@@ -136,6 +136,7 @@
 
         var toast = document.createElement('div');
         toast.id = 'sr-toast';
+        toast.setAttribute('role', isError ? 'alert' : 'status');
         toast.style.borderLeft = '4px solid ' + accentColor;
         toast.innerHTML =
             '<div id="sr-toast-inner">' +
@@ -148,7 +149,7 @@
             '</div>' +
             '<div id="sr-toast-msg">' + msgs.map(S.escapeHtml).join('<br>') + '</div>' +
             '</div>' +
-            '<button id="sr-toast-close" title="Fechar">&times;</button>' +
+            '<button type="button" id="sr-toast-close" title="Fechar" aria-label="Fechar aviso">&times;</button>' +
             '</div>' +
             '<div id="sr-toast-bar" style="background:' + accentColor + ';animation:srToastProgress 7s linear forwards;"></div>';
 
@@ -197,8 +198,9 @@
             btn.id = 'sigaa-ui-enable-btn';
             btn.type = 'button';
             btn.title = 'Reativar a interface moderna do SigaaUI';
+            btn.setAttribute('aria-label', 'Reativar a interface moderna do SigaaUI');
             btn.innerHTML =
-                '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">' +
+                '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">' +
                 '<path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>' +
                 '<line x1="12" y1="2" x2="12" y2="12"/>' +
                 '</svg>' +
@@ -237,5 +239,180 @@
         } else {
             mount();
         }
+    };
+    // ---- Preferências locais (localStorage da origem do SIGAA) ----
+    // Chaves usadas: 'sr-theme' ('light' | 'dark') e 'sigaa-ui-disabled' ('1').
+    // Nenhum dado pessoal ou acadêmico é persistido. Ver PRIVACY.md.
+
+    S.prefGet = function prefGet(key, fallback) {
+        try {
+            var v = localStorage.getItem(key);
+            return v === null ? fallback : v;
+        } catch (e) { return fallback; }
+    };
+
+    S.prefSet = function prefSet(key, value) {
+        try { localStorage.setItem(key, value); } catch (e) { }
+    };
+
+    var MOON_SVG = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    var SUN_SVG = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+
+    /** Aplica o tema salvo (atributo data-sr-theme) no elemento alvo. */
+    S.applySavedTheme = function applySavedTheme(target) {
+        if (S.prefGet('sr-theme', 'light') === 'dark') target.setAttribute('data-sr-theme', 'dark');
+    };
+
+    /**
+     * Liga um botão de alternância de tema ao elemento alvo, com ícone e
+     * aria-pressed atualizados.
+     */
+    S.wireThemeToggle = function wireThemeToggle(btn, target) {
+        S.applySavedTheme(target);
+        if (!btn) return;
+        btn.type = 'button';
+        btn.setAttribute('aria-label', 'Modo escuro');
+        function render() {
+            var isDark = target.getAttribute('data-sr-theme') === 'dark';
+            btn.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+            btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        }
+        render();
+        btn.addEventListener('click', function () {
+            var isDark = target.getAttribute('data-sr-theme') === 'dark';
+            if (isDark) target.removeAttribute('data-sr-theme');
+            else target.setAttribute('data-sr-theme', 'dark');
+            S.prefSet('sr-theme', isDark ? 'light' : 'dark');
+            render();
+        });
+    };
+
+    /** Liga o botão "Sair": encerra a sessão no próprio SIGAA e redireciona conforme o adaptador. */
+    S.wireLogout = function wireLogout(el) {
+        if (!el) return;
+        el.addEventListener('click', function (e) {
+            e.preventDefault();
+            var inst = S.detectInstitution();
+            var target = (inst && inst.logoutRedirect) || '/sigaa/verTelaLogin.do';
+            fetch('/sigaa/logar.do?dispatch=logOff', { credentials: 'same-origin' }).finally(function () {
+                window.location.href = target;
+            });
+        });
+    };
+
+    /**
+     * HTML do logo da instituição. Logos externos são carregados sem Referer
+     * para não informar ao servidor do logo qual página do SIGAA está aberta.
+     * @param {object|null} inst
+     * @param {string} [style] estilo inline opcional
+     * @returns {string}
+     */
+    S.logoHtml = function logoHtml(inst, style, cls) {
+        if (!inst || !inst.logoUrl) return S.Icons ? S.Icons.graduation : '';
+        return '<img' + (cls ? ' class="' + S.escapeAttr(cls) + '"' : '') +
+            ' src="' + S.escapeAttr(inst.logoUrl) + '" alt="' + S.escapeAttr(inst.name) + '"' +
+            ' referrerpolicy="no-referrer"' + (style ? ' style="' + S.escapeAttr(style) + '"' : '') + '>';
+    };
+
+    var UNSAFE_TAGS = 'script,style,iframe,frame,frameset,object,embed,link,meta,base,template,noscript';
+    var URL_ATTRS = ['href', 'src', 'action', 'formaction', 'xlink:href', 'srcdoc'];
+
+    /**
+     * Clona um nó removendo elementos ativos, atributos de evento (on*) e URLs
+     * javascript:/data:text/html. Usado ao reaproveitar HTML do SIGAA em outro lugar.
+     * @param {Node} node
+     * @returns {Node}
+     */
+    S.cloneSafe = function cloneSafe(node) {
+        var copy = node.cloneNode(true);
+        if (copy.nodeType !== 1) return copy.nodeType === 3 ? copy : document.createTextNode('');
+        if (copy.matches(UNSAFE_TAGS)) return document.createTextNode('');
+        copy.querySelectorAll(UNSAFE_TAGS).forEach(function (el) { el.remove(); });
+        [copy].concat(Array.prototype.slice.call(copy.querySelectorAll('*'))).forEach(function (el) {
+            Array.prototype.slice.call(el.attributes).forEach(function (attr) {
+                var name = attr.name.toLowerCase();
+                // eslint-disable-next-line no-control-regex -- navegadores ignoram espaços/controles no esquema da URL
+                var value = String(attr.value).replace(/[\s\u0000-\u001f]+/g, '').toLowerCase();
+                if (name.indexOf('on') === 0 ||
+                    (URL_ATTRS.indexOf(name) !== -1 && (/^(javascript|vbscript):/.test(value) || /^data:text\/html/.test(value)))) {
+                    el.removeAttribute(attr.name);
+                }
+            });
+        });
+        return copy;
+    };
+
+    /**
+     * Torna elementos clicáveis que não são <button>/<a href> acessíveis por
+     * teclado: foco com Tab e ativação com Enter/Espaço.
+     * @param {Element} root
+     * @param {string} selector
+     */
+    S.enableKeyboard = function enableKeyboard(root, selector) {
+        root.querySelectorAll(selector).forEach(function (el) {
+            if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+            if (!el.hasAttribute('role')) el.setAttribute('role', el.tagName === 'A' ? 'link' : 'button');
+            if (el.hasAttribute('data-menu')) el.setAttribute('aria-expanded', el.classList.contains('open') ? 'true' : 'false');
+            el.addEventListener('keydown', function (e) {
+                if (e.target !== el) return;
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    el.click();
+                }
+            });
+        });
+    };
+
+    /**
+     * Liga o menu sanfona da barra lateral (Ensino, Pesquisa…), acessível por teclado.
+     * @param {Element} container
+     */
+    S.wireAccordion = function wireAccordion(container) {
+        var items = container.querySelectorAll('.sr-menu-item[data-menu]');
+        items.forEach(function (menuItem) {
+            menuItem.addEventListener('click', function (e) {
+                if (e.target.closest('.sr-submenu')) return;
+                var isOpen = menuItem.classList.contains('open');
+                items.forEach(function (el) {
+                    el.classList.remove('open');
+                    el.setAttribute('aria-expanded', 'false');
+                });
+                if (!isOpen) {
+                    menuItem.classList.add('open');
+                    menuItem.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+        S.enableKeyboard(container, '.sr-menu-item[data-menu], .sr-submenu-item:not([href])');
+    };
+
+    /**
+     * Classifica a situação de uma disciplina no relatório de notas.
+     * Atenção: "REPROVADO" contém a substring "APROVADO".
+     * @param {string} text
+     * @returns {'approved'|'failed'|'pending'}
+     */
+    S.classifySituacao = function classifySituacao(text) {
+        var t = String(text || '').toUpperCase();
+        if (/REPROVAD|TRANCAD|CANCELAD|DESISTEN/.test(t)) return 'failed';
+        if (/\bAPROVAD|DISPENSAD|APROVEITAD|CUMPRIU/.test(t)) return 'approved';
+        return 'pending';
+    };
+
+    /**
+     * Estilos de acessibilidade comuns a todas as páginas redesenhadas:
+     * foco visível para teclado e respeito a prefers-reduced-motion.
+     */
+    S.injectBaseCss = function injectBaseCss() {
+        if (document.getElementById('sr-base-a11y-css')) return;
+        var style = document.createElement('style');
+        style.id = 'sr-base-a11y-css';
+        style.textContent =
+            'body :focus-visible{outline:2px solid #0891b2 !important;outline-offset:2px !important;}' +
+            '.sr-visually-hidden{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}' +
+            '@media (prefers-reduced-motion: reduce){body *,body *::before,body *::after{' +
+            'animation-duration:.01ms !important;animation-iteration-count:1 !important;' +
+            'transition-duration:.01ms !important;scroll-behavior:auto !important;}}';
+        (document.head || document.documentElement).appendChild(style);
     };
 })();

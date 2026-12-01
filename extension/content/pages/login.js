@@ -8,13 +8,16 @@
 
     function buildLogin() {
         var inst = S.detectInstitution();
-        var isSSO = inst.isSSO;
+        var auth = inst.auth;
+        var isSSO = auth.type === 'cas';
 
         // Extract original form data
         var originalForm = document.querySelector('form[name="loginForm"], form#fm1');
         var formAction = originalForm ? originalForm.action : (isSSO ? 'login' : '/sigaa/logar.do?dispatch=logOn');
 
-        // Extract hidden inputs to preserve tokens (like execution, _eventId in CAS)
+        // Preserva os campos ocultos originais (tokens CAS como execution/_eventId).
+        // A senha nunca é lida, copiada ou armazenada: os campos abaixo são novos e
+        // o envio continua indo direto para o action original do SIGAA/CAS.
         var hiddenInputsHTML = '';
         if (originalForm) {
             var hiddens = originalForm.querySelectorAll('input[type="hidden"]');
@@ -31,36 +34,28 @@
                 '<input type="hidden" name="acessibilidade" value="">';
         }
 
-        // Systems links
+        // Atalhos "Outros sistemas" definidos no adaptador
         var systemsHTML = '';
-        if (!isSSO) {
-            var systems = [
-                { name: 'SIGAA', url: 'https://sigaa.sistemas.ufj.edu.br/sigaa/?modo=classico', active: true },
-                { name: 'SIPAC', url: 'https://sipac.sistemas.ufj.edu.br/sipac/?modo=classico', active: false },
-                { name: 'SIGRH', url: 'https://sigrh.sistemas.ufj.edu.br/sigrh/?modo=classico', active: false },
-                { name: 'SIGEleição', url: 'https://sigeleicao.sistemas.ufj.edu.br/sigeleicao/', active: false },
-                { name: 'SIGEventos', url: 'https://sigeventos.sistemas.ufj.edu.br/sigeventos/', active: false },
-                { name: 'SIGAdmin', url: 'https://sigadmin.sistemas.ufj.edu.br/admin/', active: false },
-            ];
-
+        if (inst.systems && inst.systems.length) {
             systemsHTML = '<div class="lr-sep">Outros sistemas</div>' +
-                '<div class="lr-systems">' + systems.map(function (s) {
-                    return '<a href="' + s.url + '" class="lr-sys-chip' + (s.active ? ' active' : '') + '" ' + (!s.active ? 'target="_blank"' : '') + '>' +
-                        '<span class="lr-sys-dot"></span>' + s.name +
+                '<nav class="lr-systems" aria-label="Outros sistemas">' + inst.systems.map(function (s) {
+                    return '<a href="' + S.escapeAttr(s.url) + '" class="lr-sys-chip' + (s.active ? ' active' : '') + '"' +
+                        (s.active ? ' aria-current="page"' : ' target="_blank" rel="noopener noreferrer"') + '>' +
+                        '<span class="lr-sys-dot" aria-hidden="true"></span>' + S.escapeHtml(s.name) +
                         '</a>';
-                }).join('') + '</div>';
+                }).join('') + '</nav>';
         }
 
         var govbrBtn = '';
-        if (isSSO) {
+        if (auth.govBrFallback) {
             var origGov = document.querySelector('.govbr-button');
-            var govUrl = origGov ? origGov.href : 'clientredirect?client_name=GovBR&service=https://sigaa.sistemas.ufg.br/sigaa/verTelaLogin.do&locale=pt_BR';
+            var govUrl = origGov ? origGov.href : auth.govBrFallback;
             govbrBtn = '<div style="margin-top: 12px"><a href="' + S.escapeAttr(govUrl) + '" class="lr-govbr">' +
-                '<img src="' + S.GOVBR_BASE64 + '" alt="gov.br" style="height:20px;margin-right:8px">' +
-                'Entrar com Gov.br</a></div>';
+                '<img src="' + S.GOVBR_BASE64 + '" alt="" style="height:20px;margin-right:8px">' +
+                'Entrar com gov.br</a></div>';
         }
 
-        var warnIcon = '<svg class="lr-warn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+        var warnIcon = '<svg class="lr-warn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
 
         var style = document.createElement('style');
         var customCss = S.Styles.LOGIN_CSS;
@@ -82,40 +77,40 @@
         var root = document.createElement('div');
         root.id = 'login-redesign';
 
-        var logoElement = inst.logoSvg ? inst.logoSvg : '<img class="lr-logo" src="' + inst.logoUrl + '" alt="' + inst.name + '">';
-        var userFieldName = isSSO ? 'username' : 'user.login';
-        var passFieldName = isSSO ? 'password' : 'user.senha';
+        var logoElement = S.logoHtml(inst, inst.logoHeight ? 'height:' + inst.logoHeight + 'px;width:auto' : '', 'lr-logo');
+        var userFieldName = auth.userField;
+        var passFieldName = auth.passField;
 
         root.innerHTML = '<div class="lr-bg"></div>' +
             '<div class="lr-card">' +
             logoElement +
             '<div class="lr-header">' +
             '<h1 class="lr-title">Entrar no SIGAA</h1>' +
-            '<p class="lr-subtitle">' + inst.desc + '</p>' +
+            '<p class="lr-subtitle">' + S.escapeHtml(inst.desc) + '</p>' +
             '</div>' +
             '<form name="loginFormNew" method="post" action="' + S.escapeAttr(formAction) + '">' +
             hiddenInputsHTML +
             '<div class="lr-field">' +
-            '<label class="lr-label">Usuário' + (isSSO ? ' ou CPF' : '') + '</label>' +
-            '<input class="lr-input" type="text" name="' + userFieldName + '" placeholder="Digite seu usuário" autocomplete="username" autofocus>' +
+            '<label class="lr-label" for="sr-login-user">' + S.escapeHtml(auth.userLabel || 'Usuário') + '</label>' +
+            '<input class="lr-input" id="sr-login-user" type="text" name="' + S.escapeAttr(userFieldName) + '" placeholder="Digite seu usuário" autocomplete="username" autocapitalize="none" spellcheck="false" required aria-describedby="sr-login-warn">' +
             '</div>' +
             '<div class="lr-field">' +
-            '<label class="lr-label">Senha</label>' +
-            '<input class="lr-input" type="password" name="' + passFieldName + '" placeholder="Digite sua senha" autocomplete="current-password">' +
+            '<label class="lr-label" for="sr-login-pass">Senha</label>' +
+            '<input class="lr-input" id="sr-login-pass" type="password" name="' + S.escapeAttr(passFieldName) + '" placeholder="Digite sua senha" autocomplete="current-password" required aria-describedby="sr-login-warn">' +
             '</div>' +
             '<div class="lr-warn">' +
             warnIcon +
-            '<span class="lr-warn-text">A senha diferencia letras maiúsculas de minúsculas. Digite exatamente como cadastrada.</span>' +
+            '<span class="lr-warn-text" id="sr-login-warn">A senha diferencia letras maiúsculas de minúsculas. Digite exatamente como cadastrada.</span>' +
             '</div>' +
             '<div id="captcha-container" style="display: flex; justify-content: center; margin-bottom: 15px;"></div>' +
             '<button type="submit" class="lr-submit">Entrar</button>' +
             '</form>' +
             govbrBtn +
-            '<a href="' + inst.loginHelp + '" target="_blank" class="lr-forgot">Esqueceu a senha / Ajuda?</a>' +
+            '<a href="' + S.escapeAttr(inst.loginHelp) + '" target="_blank" rel="noopener noreferrer" class="lr-forgot">Esqueceu a senha / Ajuda?</a>' +
             systemsHTML +
             '</div>' +
             '<div class="lr-footer">' +
-            'SIGAA | <a href="https://' + (inst.domain || (inst.id + '.edu.br')) + '" target="_blank">' + inst.name + '</a>' +
+            'SIGAA | <a href="' + S.escapeAttr(inst.website) + '" target="_blank" rel="noopener noreferrer">' + S.escapeHtml(inst.name) + '</a>' +
             '</div>';
 
         document.body.appendChild(root);
@@ -130,7 +125,7 @@
         }
 
         // Focus the username field
-        var userInput = root.querySelector('input[name="' + userFieldName + '"]');
+        var userInput = root.querySelector('#sr-login-user');
         if (userInput) userInput.focus();
     }
 
