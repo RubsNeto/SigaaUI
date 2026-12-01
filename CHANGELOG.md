@@ -46,5 +46,5 @@ Primeira versão publicada na Chrome Web Store. Redesign de login, avisos, porta
 _Versões anteriores (alpha, fevereiro–março de 2026) não tiveram changelog; veja o histórico do Git._
 
 [Não lançado]: https://github.com/RubsNeto/SigaaUI/compare/main...HEAD
-[3.3.0]: https://github.com/RubsNeto/SigaaUI/pull/
+[3.3.0]: https://github.com/RubsNeto/SigaaUI/pull/2
 [3.2.0]: https://github.com/RubsNeto/SigaaUI/commit/08f8357

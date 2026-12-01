@@ -85,6 +85,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Montar o site (copia ícone e capturas usados pelas páginas)
+        run: node scripts/build-site.mjs
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: >-
@@ -95,5 +97,5 @@ jobs:
             --exclude 'chromewebstore\.google\.com' --exclude 'addons\.mozilla\.org/.*/developers'
             --exclude '^https://github\.com/RubsNeto/SigaaUI/' --exclude '^javascript:'
             --exclude '^https://api\.scorecard\.dev/'
-            './**/*.md' './site/**/*.html'
+            './**/*.md' './dist-site/*.html'
           fail: true
