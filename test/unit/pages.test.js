@@ -305,3 +305,25 @@ test('turma virtual: barra lateral recriada a partir do menu original', () => {
     assert.equal(headers[1].getAttribute('aria-expanded'), 'true');
     assert.equal(headers[0].getAttribute('aria-expanded'), 'false');
 });
+
+// ---------- Guia de nova universidade ----------
+
+test('adaptador novo (conforme docs/ADDING-A-UNIVERSITY.md) funciona sem mudar as páginas', () => {
+    const exemplo = {
+        id: 'exemplo', name: 'UFEX', desc: 'Universidade Federal de Exemplo',
+        hosts: ['sigaa.exemplo.edu.br'], website: 'https://exemplo.edu.br', logoUrl: null,
+        loginHelp: 'https://exemplo.edu.br/ajuda', helpdeskUrl: null, logoutRedirect: '/sigaa/verTelaLogin.do',
+        auth: { type: 'sigaa', userField: 'user.login', passField: 'user.senha', userLabel: 'Usuário' },
+        systems: [],
+    };
+    const before = (w) => { w.SigaaUI = { INSTITUTIONS: { EXEMPLO: exemplo } }; };
+    const login = loadPage({ html: fixture('login-ufj.html'), url: 'https://sigaa.exemplo.edu.br/sigaa/verTelaLogin.do', before });
+    const form = login.document.querySelector('#login-redesign form');
+    assert.ok(form.querySelector('input[name="user.login"]'));
+    assert.ok(login.document.querySelector('.lr-subtitle').textContent.includes('Exemplo'));
+    assert.equal(login.document.querySelector('#login-redesign img[src^="http"]'), null, 'sem logo => ícone padrão');
+    const dash = loadPage({ html: fixture('dashboard.html'), url: 'https://sigaa.exemplo.edu.br/sigaa/portais/discente/discente.jsf', before });
+    assert.ok(dash.document.getElementById('sigaa-redesign'));
+    assert.ok(![...dash.document.querySelectorAll('.sr-menu-item')].some((a) => a.textContent.includes('Abrir Chamado')));
+    assert.deepEqual([...login.errors, ...dash.errors], []);
+});

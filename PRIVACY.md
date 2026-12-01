@@ -1,77 +1,78 @@
 # Política de Privacidade — SigaaUI
 
-**Última atualização:** 17 de abril de 2026
+**Última atualização:** 1º de dezembro de 2026 (versão 3.3.0)
 
 ## Resumo
 
-**SigaaUI não coleta, armazena, processa ou transmite nenhum dado pessoal do usuário.** Todo o processamento acontece localmente no navegador.
+**O SigaaUI não coleta, não armazena e não transmite dados pessoais.** Todo o processamento acontece localmente no navegador, dentro das páginas do SIGAA que você já abriu.
 
 ## O que a extensão faz
 
-A SigaaUI é uma extensão de navegador que modifica visualmente a interface dos portais SIGAA das seguintes instituições:
+O SigaaUI modifica a **aparência** das páginas do SIGAA destas instituições:
 
-- Universidade Federal de Jataí (UFJ) — `sigaa.sistemas.ufj.edu.br`
-- Universidade Federal de Goiás (UFG) — `sigaa.sistemas.ufg.br` e `sso.ufg.br`
+- Universidade Federal de Jataí (UFJ) — `sigaa.sistemas.ufj.edu.br/sigaa/*`
+- Universidade Federal de Goiás (UFG) — `sigaa.sistemas.ufg.br/sigaa/*` e `sso.ufg.br/cas/*` (login)
 
-A extensão injeta CSS e JavaScript apenas nessas URLs para redesenhar a interface (dashboard, notas, matrícula, páginas internas). **Nenhum dado sai do seu navegador.**
+Em qualquer outro site a extensão não é carregada.
 
-## Dados acessados
+## Dados lidos na página (e nunca enviados)
 
-Para funcionar, a extensão precisa **ler** (mas nunca enviar) os seguintes dados da página SIGAA enquanto você navega:
+Para montar a interface, a extensão **lê** o conteúdo que o SIGAA já exibiu para você:
 
-| Dado | Finalidade | Armazenado? | Transmitido? |
+| Dado | Para quê | Armazenado? | Transmitido? |
 |---|---|---|---|
-| Nome, matrícula, curso | Exibir no redesign do dashboard | Não | Não |
-| Lista de turmas e horários | Exibir no card "Turmas do Semestre" | Não | Não |
-| Notas e boletim | Exibir no redesign de "Relatório de Notas" | Não | Não |
-| Atividades e prazos | Exibir no card "Atividades" | Não | Não |
-| Mensagens do fórum | Exibir no card "Fórum do Curso" | Não | Não |
-| Preferência de tema (claro/escuro) | Persistir escolha entre visitas | `localStorage` local do navegador (chave `sr-theme`) | Não |
+| Nome, matrícula, curso, foto, índices | Exibir no portal redesenhado | Não | Não |
+| Turmas, horários, atividades e prazos | Cartões do portal e da matrícula | Não | Não |
+| Notas e situação das disciplinas | Relatório de notas redesenhado | Não | Não |
+| Tópicos do fórum do curso | Cartão "Fórum do Curso" | Não | Não |
 
-**Credenciais (usuário/senha) NUNCA são lidas, armazenadas ou transmitidas.** A extensão apenas redesenha o formulário de login; a autenticação continua 100% no backend SIGAA da instituição.
+**Usuário e senha:** a extensão desenha um formulário de login novo cujos campos são enviados **diretamente** ao endereço original do SIGAA/CAS, exatamente como no formulário oficial. A extensão nunca lê o valor digitado, não o guarda e não o envia a nenhum outro lugar.
 
 ## Armazenamento local
 
-A única informação persistida é a preferência de tema (`sr-theme: "light" | "dark"`) no `localStorage` do domínio SIGAA. Você pode limpá-la a qualquer momento pelas configurações do navegador.
+Somente duas preferências, no `localStorage` do próprio domínio do SIGAA:
 
-## Comunicação com servidores
+| Chave | Valor | Para quê |
+|---|---|---|
+| `sr-theme` | `light` ou `dark` | Lembrar o tema escolhido |
+| `sigaa-ui-disabled` | `1` | Lembrar que você clicou em "UI Original" |
 
-A extensão faz **apenas** as seguintes requisições, todas para o próprio SIGAA:
+Você pode apagá-las limpando os dados do site nas configurações do navegador.
 
-- `GET /sigaa/logar.do?dispatch=logOff` — ao clicar em "Sair", para efetuar logout
-- Submissão de formulários JSF nativos do SIGAA — para navegação interna (equivalente a clicar nos menus originais)
+## Comunicação de rede
 
-Nenhuma requisição é feita para servidores de terceiros, analytics, telemetria ou backend da extensão.
+A extensão faz apenas:
+
+- `GET /sigaa/logar.do?dispatch=logOff` no próprio SIGAA, quando você clica em **Sair**;
+- os mesmos envios de formulário e navegações que os botões originais do SIGAA fariam, quando **você** clica neles.
+
+Nenhuma requisição é feita a servidores do projeto, analytics, telemetria ou anúncios — não existe servidor do projeto.
 
 ## Recursos externos
 
-A extensão carrega apenas:
+Os **logotipos** das instituições são carregados de servidores públicos (`upload.wikimedia.org` para a UFJ e `files.cercomp.ufg.br` para a UFG), com `referrerpolicy="no-referrer"`. Como em qualquer carregamento de imagem, esses servidores recebem o seu endereço IP, mas não recebem a página do SIGAA que você está vendo nem qualquer dado da sua conta. A tipografia usa fontes do sistema; nenhuma fonte é baixada.
 
-- **Logos oficiais das instituições** hospedados em servidores públicos (`upload.wikimedia.org` para UFJ, `files.cercomp.ufg.br` para UFG). Nenhum dado do usuário é enviado nessas requisições — apenas o logo é baixado.
+## Permissões
 
-A tipografia usa **fontes do sistema operacional** (`system-ui`), sem carregar fontes externas. Se você tiver Montserrat instalada no sistema, ela será usada como preferência.
+- `permissions`: nenhuma.
+- `host_permissions`: apenas os caminhos do SIGAA/CAS listados acima, necessários para aplicar o redesign.
 
-## Permissões solicitadas
+## Código aberto e verificação
 
-- `host_permissions` para `sigaa.sistemas.ufj.edu.br`, `sigaa.sistemas.ufg.br` e `sso.ufg.br` — necessário para injetar o redesign nessas páginas.
-- Nenhuma outra permissão (`permissions: []`).
+O código completo está em [github.com/RubsNeto/SigaaUI](https://github.com/RubsNeto/SigaaUI) (licença MIT). Testes automatizados verificam que a senha digitada não chega ao `localStorage`, `sessionStorage`, cookies ou variáveis globais da extensão, e que nenhum formulário é enviado para hosts externos.
 
-## Código aberto
+## Público
 
-O código-fonte completo está disponível em [github.com/RubsNeto/SigaaUI](https://github.com/RubsNeto/SigaaUI) sob licença MIT, permitindo auditoria por qualquer pessoa.
+Destinado a estudantes universitários das instituições suportadas; não é direcionado a menores de 13 anos.
 
-## Crianças
+## Alterações
 
-A extensão se destina a estudantes universitários das instituições suportadas e não é direcionada a crianças menores de 13 anos.
-
-## Alterações nesta política
-
-Atualizações a esta política serão publicadas neste mesmo arquivo no repositório. A data no topo indica a última revisão.
+Mudanças nesta política são publicadas neste arquivo; a data no topo indica a última revisão. O histórico fica no Git.
 
 ## Contato
 
-Dúvidas ou relatos de problema de privacidade: abra uma issue em [github.com/RubsNeto/SigaaUI/issues](https://github.com/RubsNeto/SigaaUI/issues).
+Dúvidas: [issues](https://github.com/RubsNeto/SigaaUI/issues). Problemas de segurança ou privacidade sensíveis: [relato privado](https://github.com/RubsNeto/SigaaUI/security/advisories/new) (veja [SECURITY.md](SECURITY.md)).
 
 ---
 
-**Projeto comunitário sem afiliação oficial com UFJ, UFG, STI ou equipes do SIGAA.**
+Projeto comunitário sem afiliação oficial com UFJ, UFG, suas equipes de TI ou a equipe do SIGAA.
