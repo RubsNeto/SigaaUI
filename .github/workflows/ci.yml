@@ -93,5 +93,6 @@ jobs:
             --exclude '^https://sigaa\.' --exclude '^https://sso\.ufg\.br'
             --exclude '^https://(sipac|sigrh|sigeleicao|sigeventos|sigadmin)\.'
             --exclude 'chromewebstore\.google\.com' --exclude 'addons\.mozilla\.org/.*/developers'
+            --exclude '^https://github\.com/RubsNeto/SigaaUI/' --exclude '^javascript:'
             './**/*.md' './site/**/*.html'
           fail: true
