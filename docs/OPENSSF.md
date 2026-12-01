@@ -80,7 +80,7 @@ Binários: releases oficiais `ossf/scorecard` v5.7.0 e `ossf/criticality_score` 
 
 ## Próximos passos legítimos
 
-1. Ativar proteção da `main` exigindo PR e CI verde (Branch-Protection, Code-Review).
+1. ~~Ativar proteção da `main` exigindo PR e CI verde~~ feito em 01/12/2026 (Branch-Protection). Code-Review continua baixo enquanto houver um só mantenedor.
 2. Publicar releases versionadas com o ZIP e o checksum (Signed-Releases/Packaging, Criticality: `recent_release_count`).
 3. Pedir o selo [OpenSSF Best Practices](https://www.bestpractices.dev/) — o projeto já atende boa parte do nível *passing*.
 4. Crescer contribuições externas reais (adaptadores de outras universidades).

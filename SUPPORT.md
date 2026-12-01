@@ -5,6 +5,7 @@
 - Problemas visuais ou de funcionamento **causados pela extensão** → [relate um bug](https://github.com/RubsNeto/SigaaUI/issues/new?template=bug_report.yml).
 - Ideias de melhoria → [sugira uma funcionalidade](https://github.com/RubsNeto/SigaaUI/issues/new?template=feature_request.yml).
 - Sua universidade usa SIGAA e não é suportada → [peça suporte](https://github.com/RubsNeto/SigaaUI/issues/new?template=university_support.yml).
+- Dúvidas de uso e conversas gerais → [Discussions](https://github.com/RubsNeto/SigaaUI/discussions).
 
 **Teste rápido:** clique em **UI Original** na barra lateral. Se o problema continuar com a interface original, ele é do SIGAA, não da extensão.
 

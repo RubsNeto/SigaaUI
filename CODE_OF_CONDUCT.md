@@ -12,7 +12,6 @@ O SigaaUI adota o **[Contributor Covenant, versão 2.1](https://www.contributor-
 
 Relatos de conduta inaceitável podem ser enviados de forma privada ao mantenedor responsável pela aplicação deste código, [@RubsNeto](https://github.com/RubsNeto).
 
-<!-- PENDENTE (mantenedor): definir um e-mail ou formulário privado para relatos de conduta e substituir esta linha. -->
-**Canal privado de relato:** a definir pelo mantenedor. Enquanto isso, se o relato envolver exposição de dados pessoais, use o [relato privado de segurança](https://github.com/RubsNeto/SigaaUI/security/advisories/new).
+**Canal privado de relato:** o [relato privado do GitHub](https://github.com/RubsNeto/SigaaUI/security/advisories/new). Só os mantenedores veem o conteúdo. Comece o título com "Conduta:" para separar de falhas de segurança.
 
 Todos os relatos serão analisados com sigilo. As medidas seguem as diretrizes de impacto do Contributor Covenant 2.1: correção, advertência, suspensão temporária ou banimento permanente.

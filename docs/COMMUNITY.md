@@ -19,7 +19,7 @@
 
 **Sequência sugerida (90 dias):**
 
-1. Semanas 1–2: merge desta preparação; ativar Discussions; abrir as issues `good first issue`; publicar a v3.3.0.
+1. Semanas 1–2: merge desta preparação (Discussions já ativado em 01/12/2026); abrir as issues `good first issue`; publicar a v3.3.0.
 2. Semanas 3–4: convite em 2–3 centros acadêmicos de instituições da matriz com login nativo (ex.: UFCAT, que tem a mesma infraestrutura da UFJ).
 3. Mês 2: post no LinkedIn e em uma comunidade de programação com o antes/depois e o guia de universidades.
 4. Mês 3: apresentar em um evento local; registrar contribuições e lições aprendidas em `docs/IMPACT.md`.
