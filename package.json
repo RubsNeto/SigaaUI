@@ -6,17 +6,16 @@
   "license": "MIT",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "lint": "eslint .",
     "lint:firefox": "web-ext lint --source-dir extension --self-hosted",
-    "validate": "node scripts/validate-manifest.mjs",
-    "test": "node --test test/unit/",
+    "test": "node --test \"test/unit/**/*.test.js\"",
     "test:e2e": "playwright test",
     "build": "node scripts/build.mjs",
     "screenshots": "node scripts/screenshots.mjs",
-    "check": "npm run validate && npm run lint && npm test"
+    "check": "npm run lint && npm test && npm run lint:firefox && npm run build"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
