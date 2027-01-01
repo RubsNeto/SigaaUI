@@ -26,6 +26,12 @@ Somente a interface gerada pela extensão (login, avisos, portal, notas, barras 
 
 Ferramentas automáticas detectam só parte dos problemas.
 
+### Login por teclado (não lançado)
+
+Nos exemplos fictícios da UFJ e da UFG, o teste começa no campo Usuário do painel. Shift+Tab não deve levar o foco ao formulário que ficou atrás dele. No login da UFG, o leitor de tela deve encontrar um único link “Entrar com gov.br”. O teste também verifica se o formulário original reaparece ao remover o painel ou se o painel falhar ao iniciar o foco.
+
+No teste automatizado com Chromium 156 e Orca 51.2 em português no Linux, Shift+Tab antes alcançava o botão Entrar encoberto na UFJ e o segundo link gov.br na UFG. Com a correção, nos dois exemplos, o foco foi para a barra do navegador e Tab voltou ao campo Usuário visível. O teste registrou as falas com o áudio mudo, sem acessar as universidades. Ainda falta a avaliação de quem usa leitor de tela no dia a dia. Veja também o [relato da revisão de acessibilidade](https://github.com/RubsNeto/SigaaUI/issues/8#issuecomment-8283244603).
+
 ## Pendências conhecidas
 
 - [ ] Teste com leitores de tela (NVDA + Firefox/Chrome no Windows, Orca no Linux, TalkBack no Android).

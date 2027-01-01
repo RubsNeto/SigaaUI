@@ -4,7 +4,8 @@ Todas as mudanças relevantes do SigaaUI. Formato baseado em [Keep a Changelog](
 
 ## [Não lançado]
 
-_Nada ainda._
+### Correções
+- Login: Shift+Tab deixa de passar pelos campos encobertos pelo painel. Se o painel falhar ao iniciar o foco, o formulário original volta a ficar disponível.
 
 ## [3.3.0] — preparada em 2026-12-01 (não publicada nas lojas)
 

@@ -10,6 +10,11 @@
     // LOGIN CSS
     // ========================================
     S.Styles.LOGIN_CSS = `
+/* O painel cobre a página. Sem ele, o formulário original volta a ficar disponível. */
+body:has(> #login-redesign form[name="loginFormNew"]) :is(form[name="loginForm"], form#fm1),
+body:has(> #login-redesign .lr-govbr) a.govbr-button {
+    display: none !important;
+}
 #login-redesign {
     position: fixed; inset: 0; z-index: 999999;
     font-family: 'Montserrat', 'Gotham', system-ui, sans-serif;
