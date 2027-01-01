@@ -67,3 +67,43 @@ test('prefers-reduced-motion desativa animações', async ({ page }) => {
     const dur = await page.locator('#sr-toast').evaluate((el) => parseFloat(getComputedStyle(el).animationDuration));
     expect(dur).toBeLessThan(0.01);
 });
+
+for (const [name, url, file, original] of [
+    ['UFJ', URLS.ufjLogin, 'login-ufj.html', 'form[name="loginForm"]'],
+    ['UFG', URLS.ufgLogin, 'login-ufg-cas.html', '#fm1'],
+]) {
+    test(`login acessível: ${name} mantém apenas o formulário visível na navegação`, async ({ page }) => {
+        await serve(page, url, file);
+        const user = page.getByRole('textbox', { name: 'Usuário' });
+        await expect(user).toBeFocused();
+        await page.keyboard.press('Shift+Tab');
+        await expect(page.locator(`${original} :focus, .govbr-button:focus`)).toHaveCount(0);
+        await page.keyboard.press('Tab');
+        await expect(user).toBeFocused();
+        await expect(page.getByRole('textbox')).toHaveCount(2);
+        await expect(page.getByLabel('Senha', { exact: true })).toBeVisible();
+        await expect(page.locator(original)).toBeHidden();
+        if (name === 'UFG') {
+            await expect(page.getByRole('link', { name: 'Entrar com gov.br' })).toHaveCount(1);
+        }
+
+        // Sem o painel, o formulário original precisa continuar disponível.
+        await page.locator('#login-redesign').evaluate((panel) => panel.remove());
+        await expect(page.locator(original)).toBeVisible();
+        if (name === 'UFG') await expect(page.locator('.govbr-button')).toBeVisible();
+    });
+}
+
+test('login acessível: um erro ao iniciar o foco devolve o formulário original', async ({ page }) => {
+    await page.addInitScript(() => {
+        const focus = window.HTMLElement.prototype.focus;
+        window.HTMLElement.prototype.focus = function (...args) {
+            if (this.id === 'sr-login-user') throw new Error('Falha simulada ao iniciar o foco');
+            return focus.apply(this, args);
+        };
+    });
+    await serve(page, URLS.ufjLogin, 'login-ufj.html');
+    await expect.poll(() => page.sigaaErrors.map((e) => e.message).join(' ')).toContain('Falha simulada ao iniciar o foco');
+    await expect(page.locator('#login-redesign')).toHaveCount(0);
+    await expect(page.locator('form[name="loginForm"]')).toBeVisible();
+});

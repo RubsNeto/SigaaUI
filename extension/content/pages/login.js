@@ -114,19 +114,20 @@
             '</div>';
 
         document.body.appendChild(root);
+        try {
+            var userInput = root.querySelector('#sr-login-user');
+            if (userInput) userInput.focus();
 
-        // Preserve recaptcha if it exists
-        var originalCaptcha = document.querySelector('.g-recaptcha, #g-recaptcha');
-        if (originalCaptcha) {
+            // Mova o captcha por último para preservá-lo se a montagem falhar.
+            var originalCaptcha = document.querySelector('.g-recaptcha, #g-recaptcha');
             var captchaContainer = root.querySelector('#captcha-container');
-            if (captchaContainer) {
+            if (originalCaptcha && captchaContainer) {
                 captchaContainer.appendChild(originalCaptcha);
             }
+        } catch (err) {
+            root.remove();
+            throw err;
         }
-
-        // Focus the username field
-        var userInput = root.querySelector('#sr-login-user');
-        if (userInput) userInput.focus();
     }
 
     S.registerPage(S.PAGE_TYPES.LOGIN, buildLogin);
